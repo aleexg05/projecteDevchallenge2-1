@@ -97,13 +97,13 @@
 
     .btn-top-main {
         border: none;
-        background: linear-gradient(135deg, #a78bfa, #60a5fa);
-        color: #1a0b2e;
+        background: var(--btn-bg-primary);
+        color: var(--btn-text-primary);
         font-weight: 600;
     }
 
     .btn-top-main:hover {
-        background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+        filter: brightness(0.95);
         color: var(--btn-text-primary);
     }
 
@@ -131,7 +131,7 @@
 
     #nomCategoria {
         margin-left: 20px;
-        margin-bottom: 40px;
+        margin-bottom: 8px; /* reduced bottom spacing inside category card */
         color: var(--text-color);
         font-size: 18px;
     }
@@ -145,6 +145,7 @@
         border-radius: 8px;
         background: var(--card-bg);
         transition: all 0.3s ease;
+        padding: 12px 16px 0 16px; /* remove bottom padding */
     }
 
     .list-group-item:hover {
@@ -208,7 +209,7 @@
     }
 
     .back-arrow:hover {
-        color: #60a5fa;
+        color: var(--btn-text-primary);
         transform: translateX(-4px);
     }
 
@@ -228,11 +229,11 @@
         width: auto;
         padding: 14px 24px;
         border-radius: 999px;
-        background: linear-gradient(135deg, #a78bfa, #60a5fa);
-        color: #0f0a1a;
+        background: var(--btn-bg-primary); /* primary blue */
+        color: var(--btn-text-primary); /* white */
         font-weight: 700;
         border: none;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+        box-shadow: 0 10px 30px rgba(37,99,235,0.12);
         text-decoration: none;
         font-size: 16px;
         cursor: pointer;
@@ -240,10 +241,12 @@
         transition: all 0.3s ease;
     }
 
+    .fab-create .btn-icon { color: var(--btn-text-primary) !important; background: transparent !important; }
+
     .fab-create:hover {
-        background: linear-gradient(135deg, #8b5cf6, #3b82f6);
-        color: var(--btn-text-primary);
+        filter: brightness(0.95);
         transform: translateY(-2px);
+        color: var(--btn-text-primary);
     }
 
     .category-header {
@@ -271,14 +274,18 @@
 
     .categoria-menu {
         position: fixed;
-        background: var(--menu-bg-dark);
-        border: 1px solid rgba(255,255,255,0.06);
+        background: var(--bg-page);
+        border: 1px solid var(--muted-border);
         border-radius: 8px;
         min-width: 150px;
+        max-width: calc(100vw - 32px);
+        max-height: 70vh;
         z-index: 2147480000;
         display: none;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
         pointer-events: auto;
+        overflow: auto;
+        box-sizing: border-box;
     }
 
     .categoria-menu-overlay {
@@ -294,42 +301,27 @@
     .categoria-menu a,
     .categoria-menu button {
         display: block;
-        width: 100%;
-        padding: 10px 16px;
+        width: calc(100% - 20px);
+        padding: 10px 14px;
         text-align: left;
         border: none;
-        background: none;
-        color: var(--btn-text-primary);
+        background: var(--card-bg);
+        color: var(--text-color);
         text-decoration: none;
         cursor: pointer;
         font-size: 14px;
         transition: all 0.2s ease;
+        margin: 0 10px 8px 10px;
+        border-radius: 6px;
+        box-sizing: border-box;
     }
 
     .categoria-menu a:hover,
-    .categoria-menu button:hover {
-        background: rgba(167, 139, 250, 0.2);
-    }
+    .categoria-menu button:hover { background: rgba(15,23,36,0.04); }
 
-    .categoria-menu a:first-child {
-        border-radius: 8px 8px 0 0;
-    }
+    .categoria-menu form button { width: calc(100% - 20px); padding: 10px 14px; text-align: left; color: #ef4444; margin: 0 10px 8px 10px; border-radius:6px; }
 
-    .categoria-menu a:last-child,
-    .categoria-menu button:last-child {
-        border-radius: 0 0 8px 8px;
-    }
-
-    .categoria-menu form button {
-        width: 100%;
-        padding: 10px 16px;
-        text-align: left;
-        color: #ef4444;
-    }
-
-    .categoria-menu form button:hover {
-        background: rgba(239, 68, 68, 0.2);
-    }
+    .categoria-menu form button:hover { background: rgba(239, 68, 68, 0.2); }
 
     @media (max-width: 768px) {
         .fab-create {
@@ -368,7 +360,7 @@
                                     <form action="{{ route('categories.eliminar', $categoria->id_categoria) }}" method="POST" onsubmit="return confirm('Segur que vols eliminar aquesta categoria?');">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit">Eliminar</button>
+                                        <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
                                     </form>
                                 </div>
                             </div>
@@ -388,7 +380,7 @@
     @endif
 
     @if($potEditar)
-        <a href="{{ route('categories.create', $llista->id_llista_compra) }}" class="fab-create">➕ Crear categoria</a>
+        <a href="{{ route('categories.create', $llista->id_llista_compra) }}" class="fab-create"><span class="btn-icon" aria-hidden="true">+</span> Crear categoria</a>
     @endif
 </div>
 

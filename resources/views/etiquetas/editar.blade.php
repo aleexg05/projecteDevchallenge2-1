@@ -145,8 +145,12 @@
         <form action="{{ route('etiquetas.actualitzar', $etiqueta->id_etiqueta) }}" method="POST">
             @csrf
             @method('PUT')
-            @if(!empty($etiqueta->id_llista_compra))
-                <input type="hidden" name="id_llista_compra" value="{{ $etiqueta->id_llista_compra }}">
+            {{-- Preserve list context from either the etiqueta or the request query so the update knows which list we came from --}}
+            @if(!empty($etiqueta->id_llista_compra) || !empty($id_llista))
+                <input type="hidden" name="id_llista" value="{{ $id_llista ?? $etiqueta->id_llista_compra }}">
+            @endif
+            @if(!empty($returnTo))
+                <input type="hidden" name="return_to" value="{{ $returnTo }}">
             @endif
             <div class="mb-3">
                 <label for="etiqueta_producte" class="form-label">Nom de l'etiqueta</label>
@@ -154,8 +158,8 @@
                        value="{{ old('etiqueta_producte', $etiqueta->etiqueta_producte) }}" required>
             </div>
             <div class="text-center mt-4 buttons-container">
-                <button type="submit" class="btn btn-outline-primary">Desar canvis</button>
-                <a href="{{ route('etiquetas.index', $etiqueta->id_llista_compra) }}" class="btn btn-outline-secondary">Cancel·lar</a>
+                <button type="submit" class="btn btn-save">Desar canvis</button>
+                <a href="{{ !empty($etiqueta->id_llista_compra) ? route('llistes.etiquetas.index', $etiqueta->id_llista_compra) : route('etiquetas.index') }}" class="btn btn-cancel">Cancel·lar</a>
             </div>
         </form>
     </div>

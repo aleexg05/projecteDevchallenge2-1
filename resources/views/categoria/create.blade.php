@@ -171,8 +171,8 @@
             </div>
 
             <div class="text-center mt-4 buttons-container">
-                <button type="submit" class="btn btn-outline-primary">Guardar categoria</button>
-                <a href="{{ route('categories.index', $id_llista) }}" class="btn btn-outline-secondary">Cancel·lar</a>
+                <button type="submit" class="btn btn-save">Guardar categoria</button>
+                <a href="{{ route('categories.index', $id_llista) }}" class="btn btn-cancel">Cancel·lar</a>
             </div>
         </form>
     </div>

@@ -136,13 +136,19 @@ class EtiquetaController extends Controller
         }
 
         $returnTo = $request->input('return_to');
+        $id_llista = $request->input('id_llista');
+
+        // If created from inside a list, stay in the "gestionar etiquetes" view for that list
+        if ($id_llista) {
+            return redirect()->route('llistes.etiquetas.index', $id_llista);
+        }
 
         return $returnTo ? redirect($returnTo) : redirect()->route('etiquetas.index');
     }
 
     public function destroy(Request $request, $id_etiqueta)
     {
-        $id_llista = $request->query('id_llista');
+        $id_llista = $request->input('id_llista') ?: $request->query('id_llista');
         
         if ($id_llista) {
             $llista = LlistaCompra::findOrFail($id_llista);
@@ -170,6 +176,20 @@ class EtiquetaController extends Controller
         $etiqueta->delete();
 
         $returnTo = $request->input('return_to');
+        $id_llista = $request->input('id_llista');
+
+        if ($id_llista) {
+            return redirect()->route('llistes.etiquetas.index', $id_llista);
+        }
+        $id_llista = $request->input('id_llista');
+
+        if ($id_llista) {
+            return redirect()->route('llistes.etiquetas.index', $id_llista);
+        }
+
+        if ($id_llista) {
+            return redirect()->route('llistes.etiquetas.index', $id_llista);
+        }
 
         return $returnTo ? redirect($returnTo) : redirect()->route('etiquetas.index');
     }
@@ -214,7 +234,7 @@ class EtiquetaController extends Controller
 
         $returnTo = $request->query('return_to');
 
-        return view('etiquetas.editar', compact('etiqueta', 'returnTo'));
+        return view('etiquetas.editar', compact('etiqueta', 'returnTo', 'id_llista'));
     }
 
     public function actualitzar(Request $request, $id_etiqueta)
@@ -268,6 +288,13 @@ class EtiquetaController extends Controller
         $etiqueta->save();
 
         $returnTo = $request->input('return_to');
+        $id_llista = $request->input('id_llista');
+
+        // Prefer staying in the list-scoped etiquetas management view when editing from a list
+        if ($id_llista) {
+            return redirect()->route('llistes.etiquetas.index', $id_llista);
+        }
+
         return $returnTo ? redirect($returnTo) : redirect()->route('etiquetas.index');
     }
 }

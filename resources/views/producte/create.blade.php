@@ -26,7 +26,7 @@
         font-weight: 300;
         transition: all 0.2s ease;
     }
-    .back-arrow:hover { color: #60a5fa; transform: translateX(-4px); }
+    .back-arrow:hover { color: var(--btn-text-primary); transform: translateX(-4px); }
 
     /* Card */
     .form-card {
@@ -59,6 +59,17 @@
     .btn-main:hover { filter:brightness(0.95); transform: translateY(-2px); }
     .btn-ghost { border:1px solid rgba(0,0,0,0.06); background:transparent; color: var(--text-color); }
 
+    /* Title icon (plus) — black, no background */
+    .page-title .btn-icon { background: transparent !important; color: #000 !important; display:inline-flex; align-items:center; justify-content:center; margin-right:4px; }
+    .page-title .btn-icon svg { stroke: currentColor; fill: none; }
+
+    /* Buttons container: icon placed inside button and aligned; make sure save button icon is white */
+    .buttons-container { display:flex; align-items:center; justify-content:center; gap:12px; }
+    /* Make the icon compact so it sits closer to the button text */
+    .buttons-container .btn-icon { background: transparent !important; color: #000 !important; display:inline-flex; align-items:center; justify-content:center; font-weight:700; margin-right:6px; padding:0 6px; width:auto; height:auto; line-height:1; }
+    .buttons-container .btn-save .btn-icon { color: var(--btn-text-primary) !important; background: transparent !important; margin-right:6px; padding:0 6px; }
+
+
     /* Responsive */
     @media (max-width:768px) {
         .container { padding: 0 16px; }
@@ -79,7 +90,7 @@
 <div class="container" style="padding-top:80px; padding-bottom:40px;">
     <h1 class="page-title">
         <a href="{{ isset($llista) ? route('productes.index', $llista->id_llista_compra) : ( $returnTo ?? route('productes.index') ) }}" class="back-arrow">‹</a>
-        <span class="icon-basket" aria-hidden="true">@include('components.icon-basket')</span> Afegir producte
+        <span class="btn-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span> Afegir producte
     </h1>
 
     <div class="form-card">
@@ -125,8 +136,8 @@
 
 
             <div class="text-center mt-4 buttons-container">
-                <button type="submit" class="btn btn-main">Afegir producte</button>
-                <a href="{{ route('productes.index', $llista->id_llista_compra) }}" class="btn btn-ghost">Cancel·lar</a>
+                <button type="submit" class="btn btn-save"><span class="btn-icon" aria-hidden="true">+</span> Afegir producte</button>
+                <a href="{{ route('productes.index', $llista->id_llista_compra) }}" class="btn btn-cancel">Cancel·lar</a>
             </div>
         </form>
     </div>

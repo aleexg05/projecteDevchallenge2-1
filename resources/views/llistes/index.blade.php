@@ -35,8 +35,8 @@
         font-size: 15px;
         text-decoration: none;
         border: 1px solid var(--muted-border);
-        background: var(--btn-bg-default);
-        color: var(--btn-text-default);
+        background: var(--btn-bg-primary);
+        color: var(--btn-text-primary);
         transition: all 0.2s ease;
         display: inline-block;
         margin-left: 20px;
@@ -44,42 +44,42 @@
     }
 
     .btn:hover {
-        background-color: rgba(255, 255, 255, 0.2);
+        filter: brightness(0.95);
         transform: translateY(-2px);
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
     }
 
     /* Variants minimalistes */
     .btn-outline-primary {
-        border-color: var(--grad-primary-1);
-        color: var(--grad-primary-1);
-        background-color: var(--grad-primary-10);
+        border-color: var(--btn-bg-primary);
+        color: var(--btn-bg-primary);
+        background-color: transparent;
     }
 
     .btn-outline-primary:hover {
-        background-color: var(--grad-primary-1);
-        color: #1a0b2e;
+        background-color: var(--btn-bg-primary);
+        color: var(--btn-text-primary);
     }
 
     .btn-outline-primary.active {
-        background-color: var(--grad-primary-1);
-        color: #1a0b2e;
+        background-color: var(--btn-bg-primary);
+        color: var(--btn-text-primary);
     }
 
     .btn-outline-secondary {
-        border-color: #60a5fa;
-        color: #60a5fa;
-        background-color: rgba(96, 165, 250, 0.06);
+        border-color: var(--btn-bg-primary);
+        color: var(--btn-bg-primary);
+        background-color: transparent;
     }
 
     .btn-outline-secondary:hover {
-        background-color: #60a5fa;
-        color: #0f3460;
+        background-color: var(--btn-bg-primary);
+        color: var(--btn-text-primary);
     }
 
     .btn-outline-secondary.active {
-        background-color: #60a5fa;
-        color: #0f3460;
+        background-color: var(--btn-bg-primary);
+        color: var(--btn-text-primary);
     }
 
     .btn-outline-warning {
@@ -135,11 +135,11 @@
         width: auto;
         padding: 12px 20px;
         border-radius: 999px;
-        background: linear-gradient(135deg, var(--grad-primary-1), var(--grad-primary-2));
-        color: #0f0a1a;
+        background: var(--btn-bg-primary);
+        color: var(--btn-text-primary);
         font-weight: 700;
         border: none;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.12);
         text-decoration: none;
         font-size: 15px;
         cursor: pointer;
@@ -150,7 +150,7 @@
         gap: 8px;
     }
 
-    .fab-add:hover { transform: translateY(-4px); color: var(--btn-text-primary); }
+    .fab-add:hover { transform: translateY(-4px); filter: brightness(0.95); color: var(--btn-text-primary); }
 
     @media (max-width: 768px) {
         .fab-add { right: 16px; bottom: 16px; padding: 10px 14px; font-size: 14px; }
@@ -171,8 +171,8 @@
 
     .btn-top:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.3); }
 
-    .btn-top-main { border: none; background: linear-gradient(135deg,var(--grad-primary-1),var(--grad-primary-2)); color: #1a0b2e; font-weight: 600; }
-    .btn-top-main:hover { background: linear-gradient(135deg,var(--grad-alt-1),var(--grad-alt-2)); color: var(--btn-text-primary); }
+    .btn-top-main { border: none; background: var(--btn-bg-primary); color: var(--btn-text-primary); font-weight: 600; }
+    .btn-top-main:hover { filter: brightness(0.95); color: var(--btn-text-primary); }
 
     .btn-top-secondary { border-color: var(--grad-primary-2); color: var(--grad-primary-2); background-color: rgba(96,165,250,0.1); }
     .btn-top-secondary:hover { background-color: #60a5fa; color: #0f3460; }
@@ -233,7 +233,7 @@
 
     .llista-info {
         font-size: 13px;
-        color: #9ca3af;
+        color: #000; /* stronger, black for product/share metadata */
         margin-left: 20px;
         margin-top: 5px;
     }
@@ -308,7 +308,7 @@
 
         /* Ensure names and meta keep consistent left spacing */
         #nomLlista { margin-left: 0; font-size: 16px; display:block; }
-        .llista-info { margin-left: 0; margin-top: 6px; font-size: 13px; }
+        .llista-info { margin-left: 0; margin-top: 6px; font-size: 13px; color: #000; }
 
         .mobile-actions-container {
             position: absolute;
@@ -320,7 +320,7 @@
         .mobile-actions-btn {
             background: none;
             border: none;
-            color: var(--btn-text-primary);
+            color: var(--icon-color);
             border-radius: 50%;
             width: 36px;
             height: 36px;
@@ -332,23 +332,26 @@
         }
 
         .mobile-actions-btn:hover {
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(15,23,36,0.04);
         }
 
         .mobile-actions-menu {
             position: fixed;
             left: auto; /* la posició la calcula el JS en funció del botó */
             top: 0;
-            background: rgba(26, 26, 46, 0.95);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: var(--bg-page); /* menu background matches page */
+            border: 1px solid var(--muted-border);
             border-radius: 8px;
             padding: 8px 0;
             min-width: 180px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            max-width: calc(100vw - 32px);
+            max-height: 70vh;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
             display: none;
             z-index: 2147480000;
-            overflow: visible;
+            overflow: auto; /* allow scrolling if too tall */
             pointer-events: auto;
+            box-sizing: border-box;
         }
 
         /* Mobile-specific visibility tweaks */
@@ -359,19 +362,39 @@
 
         .mobile-actions-menu a,
         .mobile-actions-menu button {
-            width: 100%;
+            width: calc(100% - 20px); /* keep inside container */
             text-align: left;
-            background: none;
+            background: var(--card-bg); /* each item container in white */
             border: none;
-            color: var(--btn-text-primary);
+            color: var(--text-color);
             padding: 10px 14px;
             font-size: 14px;
             display: block;
+            border-radius: 6px;
+            margin: 0 10px 8px 10px; /* add spacing between items */
+            box-sizing: border-box;
         }
+
+        .mobile-actions-menu a:last-child,
+        .mobile-actions-menu button:last-child { margin-bottom: 0; }
 
         .mobile-actions-menu a:hover,
         .mobile-actions-menu button:hover {
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(15,23,36,0.04);
+        }
+
+        /* Ensure any .btn inside mobile menu matches the same look */
+        .mobile-actions-menu .btn {
+            background: var(--card-bg) !important;
+            color: var(--text-color) !important;
+            border: none !important;
+            width: calc(100% - 20px) !important;
+            display: block !important;
+            padding: 10px 14px !important;
+            margin: 0 10px 8px 10px !important;
+            text-align: left !important;
+            border-radius: 6px !important;
+            box-sizing: border-box;
         }
 
         .mobile-actions-menu form {
@@ -385,7 +408,7 @@
     <div class="header-actions">
         <h1 class="page-title">Les meves llistes</h1>
         <div class="actions">
-            <a href="{{ route('llistes.create') }}" class="btn-top btn-top-main">+ Crear llista</a>
+            <a href="{{ route('llistes.create') }}" class="btn-top btn-top-main"><span class="btn-icon" aria-hidden="true">+</span> Crear llista</a>
         </div>
     </div>
 
@@ -442,13 +465,13 @@
                             <form action="{{ route('llistes.eliminar', $llista->id_llista_compra) }}" method="POST" onsubmit="return confirm('Segur que vols eliminar aquesta llista?');">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit">Eliminar</button>
+                                <button type="submit" class="btn btn-sm btn-default">Eliminar</button>
                             </form>
                         @else
                             <form action="{{ route('llistes.sortir', $llista->id_llista_compra) }}" method="POST" onsubmit="return confirm('Estàs segur que vols sortir d\'aquesta llista compartida?');">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit">Sortir</button>
+                                <button type="submit" class="btn btn-sm btn-danger">Sortir</button>
                             </form>
                         @endif
                     </div>
@@ -464,7 +487,7 @@
     </div>
 
     <!-- Floating create button (bottom-right) -->
-    <a href="{{ route('llistes.create') }}" class="fab-add">➕ Crear llista</a>
+    <a href="{{ route('llistes.create') }}" class="fab-add"><span class="btn-icon" aria-hidden="true" style="margin-right:-7px;">+</span>Crear llista</a>
 
     @if(session('success'))
     <div class="alert alert-success">{{ session('success') }}</div>
@@ -495,7 +518,7 @@
                     <form action="{{ route('llistes.eliminar', $llista->id_llista_compra) }}" method="POST" onsubmit="return confirm('Segur que vols eliminar aquesta llista?');">
                         @csrf
                         @method('DELETE')
-                        <button id="botoEliminar" type="submit" class="btn btn-sm btn-outline-danger">
+                        <button id="botoEliminar" type="submit" class="btn btn-sm btn-danger">
                             Eliminar
                         </button>
                     </form>

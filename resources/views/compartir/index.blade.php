@@ -153,7 +153,7 @@
         display: inline-flex;
         align-items: center;
     }
-    .back-arrow:hover { color: var(--grad-primary-2); transform: translateX(-4px); }
+    .back-arrow:hover { color: var(--btn-text-primary); transform: translateX(-4px); }
 
     .form-group {
         margin-bottom: 20px;
@@ -323,10 +323,17 @@
         /* Espais extra entre elements */
         .user-card { gap: 12px; padding: 12px; }
         .user-card .d-flex .form-select, .user-card .d-flex .btn { font-size: 15px; }
+
+        /* Page-specific: force readable black text inside the compartir page, but DO NOT affect button text */
+        .page-share h1, .page-share h3, .page-share h4, .page-share p, .page-share label, .page-share .form-label, .page-share .user-card .user-info h4, .page-share .user-card .user-info p, .page-share .card {
+            color: #000 !important;
+        }
+        /* Also ensure form input/select text is black */
+        .page-share input, .page-share select, .page-share textarea, .page-share option, .page-share .form-control, .page-share .form-select { color: #000 !important; }
     }
 </style>
 
-<div class="container">
+<div class="container page-share">
     <h1 class="page-title">
         <a href="{{ route('llistes.index') }}" class="back-arrow">‹</a>
         Compartir llista
@@ -368,7 +375,7 @@
                     <option value="administrador">Administrador (pot editar)</option>
                 </select>
             </div>
-            <button type="submit" class="btn btn-primary">Compartir</button>
+            <button type="submit" class="btn btn-share">Compartir</button>
         </form>
         @endif
     </div>
@@ -408,7 +415,7 @@
                     onsubmit="return confirm('Estàs segur que vols deixar de compartir amb aquest usuari?');">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" class="btn btn-danger btn-delete-access">
+                    <button type="submit" class="btn btn-delete-access">
                         Eliminar Accés
                     </button>
                 </form>

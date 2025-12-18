@@ -37,8 +37,20 @@ body, p, label, span, div {
 
     .form-label {
         color: var(--text-color);
-        font-weight: 500;
-        margin-bottom: 8px;
+        font-weight: 600;
+        font-size: 16px;
+        margin-bottom: 14px;
+        margin-right: 18px;
+    }
+
+    /* Extra spacing between label and input */
+    .mb-3 .form-control { margin-top: 8px; }
+
+    /* On wider screens align label and input horizontally and add right separation */
+    @media (min-width: 769px) {
+        .mb-3 { display: flex; align-items: center; gap: 16px; }
+        .mb-3 .form-label { margin-bottom: 0; width: 220px; text-align: left; margin-right: 16px; }
+        .mb-3 .form-control { margin-top: 0; flex: 1; }
     }
 
     /* Botons */
@@ -91,13 +103,24 @@ body, p, label, span, div {
     }
 
     h1 {
+        font-size: 32px;
         text-align: center;
-        margin-bottom: 30px;
-        font-weight: 600;
+        margin-bottom: 48px; /* increased spacing between title and input */
+        font-weight: 700;
+    }
+
+    /* Mobile: stack buttons and ensure proper colors on small screens */
+    @media (max-width: 768px) {
+        .text-center { display:flex; flex-direction:column; gap:12px; align-items:stretch; }
+        .text-center .btn { width:100%; margin:0 !important; padding:12px 14px !important; }
+        /* Ensure save button uses green background and white text on mobile */
+        .text-center .btn-save { background: var(--success) !important; color: #fff !important; border:none !important; }
+        /* Ensure cancel button is white bg with red text on mobile */
+        .text-center .btn-cancel { background: var(--card-bg) !important; color: var(--danger) !important; border: 1px solid var(--muted-border) !important; }
     }
 </style>
 <div class="container py-4">
-    <h1 class="mb-4">Canviar nom de la llista</h1>
+    <h1 class="mb-4">Canviar nom</h1>
 
     <form action="{{ route('llistes.actualitzar', $llista->id_llista_compra) }}" method="POST">
         @csrf
@@ -109,8 +132,8 @@ body, p, label, span, div {
         </div>
 
         <div class="text-center mt-4">
-            <button type="submit" class="btn btn-primary">Desar canvis</button>
-            <a href="{{ route('llistes.editar', $llista->id_llista_compra) }}" class="btn btn-secondary">Cancel·lar</a>
+            <button type="submit" class="btn btn-save">Desar canvis</button>
+            <a href="{{ route('llistes.index') }}" class="btn btn-cancel">Cancel·lar</a>
         </div>
     </form>
 </div>

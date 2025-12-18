@@ -186,8 +186,8 @@
             </div>
 
             <div class="text-center mt-4 buttons-container">
-                <button type="submit" class="btn btn-outline-primary">Desar canvis</button>
-                <a href="{{ route('categories.index', $categoria->id_llista_compra) }}" class="btn btn-outline-secondary">Cancel·lar</a>
+                <button type="submit" class="btn btn-save">Desar canvis</button>
+                <a href="{{ route('categories.index', $categoria->id_llista_compra) }}" class="btn btn-cancel">Cancel·lar</a>
             </div>
         </form>
     </div>

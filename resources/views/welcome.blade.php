@@ -104,7 +104,7 @@
             <h2 class="mb-4">Preparat per començar?</h2>
             <p class="mb-4">Registra't ara i comença a gestionar les teves compres de manera eficient</p>
             @if (Route::has('register'))
-            <a href="{{ route('register') }}" class="btn btn-primary">Crear compte</a>
+            <a href="{{ route('register') }}" class="btn btn-primary"><span class="btn-icon" aria-hidden="true">+</span> Crear compte</a>
             @endif
         </div>
     </section>

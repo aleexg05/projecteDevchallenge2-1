@@ -87,13 +87,13 @@
 
     .btn-top-main {
         border: none;
-        background: linear-gradient(135deg, var(--grad-primary-1), var(--grad-primary-2));
-        color: #1a0b2e;
+        background: var(--btn-bg-primary);
+        color: var(--btn-text-primary);
         font-weight: 600;
     }
 
     .btn-top-main:hover {
-        background: linear-gradient(135deg, var(--grad-alt-1), var(--grad-alt-2));
+        filter: brightness(0.95);
         color: var(--btn-text-primary);
     }
 
@@ -139,12 +139,15 @@
 
     .list-group-item {
         border: 1px solid var(--muted-border);
-        padding: 8px 12px;
+        padding: 4px 10px; /* tightened vertical padding */
         border-radius: 8px;
-        margin-bottom: 10px;
+        margin-bottom: 6px; /* slightly tighter spacing between items */
         background: var(--card-bg);
-        transition: all 0.3s ease;
+        transition: all 0.18s ease;
     }
+
+    /* Make label slightly smaller and tighten line-height to reduce item height */
+    #nomEtiqueta { font-size: 16px; line-height: 1.15; }
 
     /* Botó flotant (FAB) */
     .fab-create {
@@ -154,11 +157,11 @@
         width: auto;
         padding: 14px 24px;
         border-radius: 999px;
-        background: linear-gradient(135deg, var(--grad-primary-1), var(--grad-primary-2));
-        color: #0f0a1a;
+        background: var(--btn-bg-primary); /* primary blue */
+        color: var(--btn-text-primary); /* white */
         font-weight: 700;
         border: none;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+        box-shadow: 0 10px 30px rgba(37,99,235,0.12);
         text-decoration: none;
         font-size: 16px;
         cursor: pointer;
@@ -166,8 +169,10 @@
         transition: all 0.3s ease;
     }
 
+    .fab-create .btn-icon { color: var(--btn-text-primary) !important; background: transparent !important; }
+
     .fab-create:hover {
-        background: linear-gradient(135deg, var(--grad-alt-1), var(--grad-alt-2));
+        filter: brightness(0.95);
         color: var(--btn-text-primary);
         transform: translateY(-2px);
     }
@@ -191,14 +196,18 @@
 
     .categoria-menu {
         position: fixed;
-        background: var(--menu-bg-dark);
-        border: 1px solid rgba(255,255,255,0.06);
+        background: var(--bg-page);
+        border: 1px solid var(--muted-border);
         border-radius: 8px;
         min-width: 150px;
+        max-width: calc(100vw - 32px);
+        max-height: 70vh;
         z-index: 2147480000;
         display: none;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
         pointer-events: auto;
+        overflow: auto;
+        box-sizing: border-box;
     }
 
     .categoria-menu-overlay {
@@ -214,42 +223,27 @@
     .categoria-menu a,
     .categoria-menu button {
         display: block;
-        width: 100%;
-        padding: 10px 16px;
+        width: calc(100% - 20px);
+        padding: 10px 14px;
         text-align: left;
         border: none;
-        background: none;
-        color: var(--btn-text-primary);
+        background: var(--card-bg);
+        color: var(--text-color);
         text-decoration: none;
         cursor: pointer;
         font-size: 14px;
         transition: all 0.2s ease;
+        margin: 0 10px 8px 10px;
+        border-radius: 6px;
+        box-sizing: border-box;
     }
 
     .categoria-menu a:hover,
-    .categoria-menu button:hover {
-        background: rgba(255,255,255,0.03);
-    }
+    .categoria-menu button:hover { background: rgba(15,23,36,0.04); }
 
-    .categoria-menu a:first-child {
-        border-radius: 8px 8px 0 0;
-    }
+    .categoria-menu form button { width: calc(100% - 20px); padding: 10px 14px; text-align: left; color: var(--danger); margin: 0 10px 8px 10px; border-radius:6px; }
 
-    .categoria-menu a:last-child,
-    .categoria-menu button:last-child {
-        border-radius: 0 0 8px 8px;
-    }
-
-    .categoria-menu form button {
-        width: 100%;
-        padding: 10px 16px;
-        text-align: left;
-        color: var(--danger);
-    }
-
-    .categoria-menu form button:hover {
-        background: var(--danger-20);
-    }
+    .categoria-menu form button:hover { background: var(--danger-20); }
 
     .category-header {
         display: flex;
@@ -316,7 +310,7 @@
     }
 
     .back-arrow:hover {
-        color: var(--grad-primary-2);
+        color: var(--btn-text-primary);
         transform: translateX(-4px);
     }
 
@@ -381,9 +375,12 @@
 </style>
 
 <div class="container py-4 etiquetas-container">
+    @php
+        $editUrl = isset($llista) ? route('llistes.editar', $llista->id_llista_compra) : '';
+        $href = $editUrl ?: (isset($returnTo) && $returnTo ? $returnTo : route('llistes.index'));
+    @endphp
     <h1 class="page-title mb-4" style="margin-top: 0;">
-        <a href="{{ isset($llista) ? route('llistes.editar', $llista->id_llista_compra) : ($returnTo ?? route('llistes.index')) }}" class="back-arrow">‹</a>
-        🏷️ Etiquetes
+        <a href="{{ $href }}" class="back-arrow" data-edit-url="{{ $editUrl }}">‹</a>
     </h1>
 
     @if(session('success'))
@@ -395,7 +392,7 @@
 
 
     @if($potEditar)
-        <a href="{{ route('etiquetas.create', ['return_to' => $returnTo, 'id_llista' => isset($llista) ? $llista->id_llista_compra : null]) }}" class="fab-create">➕ Crear etiqueta</a>
+        <a href="{{ route('etiquetas.create', ['return_to' => $returnTo, 'id_llista' => isset($llista) ? $llista->id_llista_compra : null]) }}" class="fab-create"><span class="btn-icon" aria-hidden="true">+</span> Crear etiqueta</a>
     @endif
 
     <!-- Etiquetes -->
@@ -413,9 +410,8 @@
                                     <form action="{{ route('etiquetas.destroy', $etiqueta->id_etiqueta) }}" method="POST" onsubmit="return confirm('Segur que vols eliminar aquesta etiqueta?');">
                                         @csrf
                                         @method('DELETE')
-                                        <input type="hidden" name="return_to" value="{{ $returnTo }}">
                                         <input type="hidden" name="id_llista" value="{{ isset($llista) ? $llista->id_llista_compra : '' }}">
-                                        <button type="submit">Eliminar</button>
+                                        <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
                                     </form>
                                 </div>
                             </div>

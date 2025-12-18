@@ -132,6 +132,44 @@
             /* Primary (blue) buttons: blue bg, white text */
             .btn-primary, .btn-main, .btn-top-main { background: var(--btn-bg-primary); color: var(--btn-text-primary); border: none; }
 
+            /* Save button (green) and Cancel button (white bg, red text) - global utilities */
+            .btn-save {
+                background: var(--success) !important;
+                color: #ffffff !important;
+                border: none !important;
+                font-weight: 600;
+                padding: 12px 20px !important;
+                box-shadow: 0 6px 18px rgba(34,197,94,0.08);
+            }
+            .btn-save:hover { filter: brightness(0.95); }
+
+            .btn-cancel {
+                background: var(--card-bg) !important; /* white */
+                color: var(--danger) !important;
+                border: 1px solid var(--muted-border) !important;
+                padding: 12px 20px !important;
+            }
+            .btn-cancel:hover { background: rgba(15,23,36,0.03); }
+
+            /* Share button (green fill) */
+            .btn-share {
+                background: var(--success) !important;
+                color: #ffffff !important;
+                border: none !important;
+                font-weight: 600;
+                padding: 10px 16px !important;
+            }
+            .btn-share:hover { filter: brightness(0.95); }
+
+            /* Delete-access button: page background + red text */
+            .btn-delete-access {
+                background: var(--bg-page) !important; /* page background */
+                color: var(--danger) !important;
+                border: 1px solid var(--muted-border) !important;
+                padding: 10px 14px !important;
+            }
+            .btn-delete-access:hover { background: rgba(15,23,36,0.03); }
+
             /* Ghost/outline defaults */
             .btn-ghost { background: transparent; border: 1px solid var(--muted-border); color: var(--text-color); }
 
@@ -140,6 +178,41 @@
 
             /* Ensure FAB uses same vertical rhythm but keeps rounded shape */
             .fab-add { padding-left: 16px !important; padding-right: 16px !important; background: var(--btn-bg-primary); color: var(--btn-text-primary); border: none; border-radius: 8px; }
+
+            /* Small left icon for create/add buttons */
+            .btn-icon {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 20px;
+                height: 20px;
+                border-radius: 999px;
+                background: var(--btn-bg-primary);
+                color: var(--btn-text-primary);
+                font-weight: 700;
+                font-size: 12px;
+                margin-right: 8px;
+                line-height: 1;
+                box-sizing: border-box;
+            }
+            .btn-icon svg { width: 14px; height: 14px; display: block; }
+            .fab-add .btn-icon { width: 22px; height: 22px; font-size: 14px; }
+            .btn .btn-icon { background: transparent; color: var(--btn-bg-primary); }
+
+            /* Global back-arrow (left arrow) styling — force black everywhere */
+            .back-arrow {
+                color: #000 !important;
+                text-decoration: none;
+                font-size: 28px;
+                font-weight: 700;
+                display: inline-flex;
+                align-items: center;
+            }
+            .back-arrow:hover {
+                color: #000 !important;
+                transform: translateX(-4px);
+            }
+            .btn-top .btn-icon { background: transparent; color: var(--btn-text-primary); }
 
             /* Make sure forms and small inline buttons respect the same sizing rules */
             button, input[type="submit"], a.btn { box-sizing: border-box; }
@@ -174,32 +247,72 @@
                 color: var(--icon-color);
             }
 
-            /* Dropdown container styles */
-            .header-menu-list, .dropdown-menu, .categoria-menu, .menu-desplegable {
-                background: var(--menu-bg-dark);
-                color: var(--menu-text-on-dark);
-                border: 1px solid rgba(255,255,255,0.06);
+            /* Dropdown container styles (global) */
+            /* Containers match page background while each item is a white card-like block for contrast */
+            .header-menu-list, .dropdown-menu, .categoria-menu, .menu-desplegable, .mobile-actions-menu {
+                background: var(--bg-page);
+                color: var(--text-color);
+                border: 1px solid var(--muted-border);
                 border-radius: 8px;
                 padding: 6px 0;
-                box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+                min-width: 180px;
+                max-width: calc(100vw - 32px);
+                max-height: 70vh;
+                box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+                overflow: auto;
+                box-sizing: border-box;
+                z-index: 2147480000;
             }
-            .header-menu-list a, .dropdown-menu a, .categoria-menu a, .categoria-menu button {
-                color: var(--menu-text-on-dark);
+
+            /* Dropdown items: each item becomes a white card-like block with spacing */
+            .header-menu-list a, .dropdown-menu a, .categoria-menu a, .categoria-menu button, .mobile-actions-menu a, .mobile-actions-menu button {
+                color: var(--text-color);
+                background: var(--card-bg);
                 display: block;
                 padding: 10px 14px;
                 text-decoration: none;
+                border-radius: 6px;
+                margin: 0 10px 8px 10px;
+                width: calc(100% - 20px);
+                box-sizing: border-box;
             }
-            .header-menu-list a:hover, .dropdown-menu a:hover, .categoria-menu a:hover, .categoria-menu button:hover {
-                background: rgba(255,255,255,0.03);
+            .header-menu-list a:last-child,
+            .dropdown-menu a:last-child,
+            .categoria-menu a:last-child,
+            .categoria-menu button:last-child,
+            .mobile-actions-menu a:last-child,
+            .mobile-actions-menu button:last-child { margin-bottom: 0; }
+
+            .header-menu-list a:hover, .dropdown-menu a:hover, .categoria-menu a:hover, .categoria-menu button:hover, .mobile-actions-menu a:hover, .mobile-actions-menu button:hover {
+                background: rgba(15,23,36,0.04);
+            }
+
+            /* Ensure any .btn inside dropdowns match this look */
+            .dropdown-menu .btn, .header-menu-list .btn, .categoria-menu .btn, .mobile-actions-menu .btn {
+                background: var(--card-bg) !important;
+                color: var(--text-color) !important;
+                border: none !important;
+                width: calc(100% - 20px) !important;
+                display: block !important;
+                padding: 10px 14px !important;
+                margin: 0 10px 8px 10px !important;
+                text-align: left !important;
+                border-radius: 6px !important;
+                box-sizing: border-box;
+            }
+
+            /* Mobile-specific behavior for menus that overlay the viewport (keeps previous JS behavior) */
+            @media (max-width: 768px) {
+                .mobile-actions-menu { position: fixed; left: auto; top: 0; }
             }
 
             /* Responsive nav links in mobile menu */
-            .responsive-link { color: var(--menu-text-on-dark); }
-            .responsive-link:hover { background: rgba(255,255,255,0.03); }
+            .responsive-link { color: var(--text-color); }
+            .responsive-link:hover { background: rgba(15,23,36,0.04); }
 
             /* Dropdown link helper (for x-dropdown) */
-            .dropdown-link { color: var(--menu-text-on-dark); }
-            .dropdown-link:hover { background: rgba(255,255,255,0.03); }
+            .dropdown-link { color: var(--text-color); background: var(--card-bg); display:block; padding:10px 14px; border-radius:6px; margin:0 10px 8px 10px; }
+            .dropdown-link:hover { background: rgba(15,23,36,0.04); }
 
             /* Alerts */
             .alert { border-radius: 8px; border: 1px solid var(--muted-border); color: var(--text-color); background: rgba(0,0,0,0.03); }
@@ -217,7 +330,7 @@
 
             <!-- Capçalera de la pàgina -->
             @hasSection('header')
-                <header class="bg-white shadow">
+                <header class="bg-card shadow">
                     <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
                         @yield('header')
                     </div>

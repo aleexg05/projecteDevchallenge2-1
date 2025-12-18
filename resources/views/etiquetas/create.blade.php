@@ -62,6 +62,9 @@
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
     }
 
+    /* Ensure the left icon inside the Save button is white on this view */
+    .text-center .btn-save .btn-icon { color: var(--btn-text-primary) !important; background: transparent !important; margin-right:6px; padding:0 6px; display:inline-flex; align-items:center; justify-content:center; }
+
     .btn-outline-primary {
         border: none;
         background: linear-gradient(135deg, var(--grad-primary-1), var(--grad-primary-2));
@@ -169,8 +172,8 @@
         </div>
 
         <div class="text-center mt-4">
-            <button type="submit" class="btn btn-outline-primary">Crear etiqueta</button>
-            <a href="{{ $returnTo ? $returnTo : route('etiquetas.index') }}" class="btn btn-outline-secondary">Cancel·lar</a>
+            <button type="submit" class="btn btn-save"><span class="btn-icon" aria-hidden="true">+</span> Crear etiqueta</button>
+            <a href="{{ !empty($id_llista) ? route('llistes.etiquetas.index', $id_llista) : route('etiquetas.index') }}" class="btn btn-cancel">Cancel·lar</a>
         </div>
     </form>
 </div>

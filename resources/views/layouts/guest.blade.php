@@ -16,16 +16,28 @@
         
         <!-- Estils personalitzats -->
         <style>
-            /* Fons gradient lila fosc i blau fosc */
+            /* Theme variables for guest (Professional - azul clásico) */
+            :root {
+                --bg-page: #F6F7F9; /* page background */
+                --card-bg: #FFFFFF; /* card / form background */
+                --text-color: #0F1724; /* primary text */
+                --btn-bg-primary: #2563EB; /* primary blue */
+                --btn-text-primary: #FFFFFF; /* primary button text */
+                --select-bg: #F2F4F7; /* inputs */
+                --muted-border: rgba(15,23,36,0.06);
+                --muted-shadow: rgba(15,23,36,0.04);
+            }
+
+            /* Page background and base text color for auth pages */
             body {
-                background: linear-gradient(135deg, #1a0b2e 0%, #16213e 50%, #0f3460 100%) !important;
-                background-attachment: fixed;
+                background: var(--bg-page) !important;
                 min-height: 100vh;
                 margin: 0;
+                color: var(--text-color);
             }
         </style>
     </head>
-    <body class="font-sans text-gray-900 antialiased">
+    <body class="font-sans text-primary-color antialiased">
         <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0">
             <div>
                 <a href="/">

@@ -26,7 +26,7 @@
         font-weight: 300;
         transition: all 0.2s ease;
     }
-    .back-arrow:hover { color: #60a5fa; transform: translateX(-4px); }
+    .back-arrow:hover { color: var(--btn-text-primary); transform: translateX(-4px); }
 
     /* Card */
     .form-card {
@@ -87,7 +87,7 @@
 <div class="container" style="padding-top:80px; padding-bottom:40px;">
     <h1 class="page-title">
         <a href="{{ isset($llista) ? route('productes.index', $llista->id_llista_compra) : ( $returnTo ?? route('productes.index') ) }}" class="back-arrow">‹</a>
-        <span class="icon-basket" aria-hidden="true">@include('components.icon-basket')</span>Editar producte
+        <span class="icon-basket product-icon" aria-hidden="true">@include('components.icon-basket')</span>Editar producte
     </h1>
 
     <div class="form-card">
@@ -137,8 +137,8 @@
 
 
             <div class="text-center mt-4 buttons-container">
-                <button type="submit" class="btn btn-main">Desar canvis</button>
-                <a href="{{ route('productes.index', $llista->id_llista_compra) }}" class="btn btn-ghost">Cancel·lar</a>
+                <button type="submit" class="btn btn-save">Desar canvis</button>
+                <a href="{{ route('productes.index', $llista->id_llista_compra) }}" class="btn btn-cancel">Cancel·lar</a>
             </div>
         </form>
     </div>

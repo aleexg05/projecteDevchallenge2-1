@@ -37,7 +37,7 @@
     .categoria-nom {
         font-weight: 600;
         font-size: 16px;
-        color: var(--grad-primary-1);
+        color: #000; /* use black for category/tag titles */
         margin-top: 12px; /* reduced gap to title */
         margin-bottom: 8px;
     }
@@ -112,7 +112,7 @@
     }
 
     .back-arrow:hover {
-        color: #60a5fa;
+        color: var(--btn-text-primary);
         transform: translateX(-4px);
     }
 
@@ -164,55 +164,60 @@
         position: absolute;
         right: 0;
         top: 46px;
-        background: var(--menu-bg-dark);
-        border: 1px solid rgba(255, 255, 255, 0.06);
-        border-radius: 10px;
-        padding: 8px 0;
         min-width: 220px;
-        box-shadow: 0 10px 24px rgba(0,0,0,0.35);
-        display: none;
         z-index: 4000;
+        display: none;
+        box-shadow: 0 10px 24px rgba(0,0,0,0.12);
         pointer-events: auto;
+        box-sizing: border-box;
     }
 
     .header-menu-list a {
-        display: block;
+        display: flex;
+        align-items: center; /* vertically center icon and text */
+        gap: 10px;
         padding: 10px 16px;
-        color: var(--menu-text-on-dark);
+        color: var(--text-color);
+        background: var(--card-bg);
+        border-radius: 6px;
+        margin: 0 10px 8px 10px;
+        width: calc(100% - 20px);
+        box-sizing: border-box;
         text-decoration: none;
         font-size: 15px;
     }
 
     /* Icon styling inside header menu (productes -> basket) */
     .header-menu-list a .icon-basket svg {
-        width: 20px;
-        height: 20px;
-        margin-right: 10px;
-        vertical-align: middle;
+        width: 18px;
+        height: 18px;
+        display: block;
+        flex: 0 0 18px;
     }
 
-    .header-menu-list a:hover {
-        background: rgba(255, 255, 255, 0.03);
-    }
+    .header-menu-list a:hover { background: rgba(15,23,36,0.04); }
 
-    /* Botó flotant per afegir producte */
+    /* Botó flotant per afegir producte (white variant on this view) */
     .fab-add {
         position: fixed;
         right: 20px;
         bottom: 20px;
         padding: 14px 18px;
         border-radius: 999px;
-        background: linear-gradient(135deg, var(--grad-primary-1), var(--grad-primary-2));
-        color: #0f0a1a;
+        background: var(--card-bg);
+        color: var(--text-color);
         font-weight: 700;
-        border: none;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+        border: 1px solid var(--muted-border);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.04);
         z-index: 2000;
     }
 
+    .fab-add .btn-icon { background: transparent; color: var(--btn-text-primary) !important; }
+
     .fab-add:hover {
-        background: linear-gradient(135deg, #8b5cf6, #3b82f6);
-        color: var(--btn-text-primary);
+        filter: brightness(0.98);
+        background: rgba(15,23,36,0.02);
+        color: var(--text-color);
     }
 
     @media (max-width: 768px) {
@@ -237,7 +242,7 @@
         <div class="header-menu">
             <button class="header-menu-btn" aria-label="Més opcions" onclick="toggleHeaderMenu(event, 'header-menu')">⋮</button>
             <div id="header-menu" class="header-menu-list">
-                <a href="{{ route('productes.index', $llista->id_llista_compra) }}"><span class="icon-basket" aria-hidden="true">@include('components.icon-basket')</span>{{ $potEditar ?'Gestionar productes' : 'Veure productes' }}</a>
+                <a href="{{ route('productes.index', $llista->id_llista_compra) }}"><span class="icon-basket product-icon" aria-hidden="true">@include('components.icon-basket')</span>{{ $potEditar ?'Gestionar productes' : 'Veure productes' }}</a>
                 <a href="{{ route('categories.index', $llista->id_llista_compra) }}">📋 {{ $potEditar ? 'Gestionar categories' : 'Veure categories' }}</a>
                 <a href="{{ route('llistes.etiquetas.index', ['id_llista' => $llista->id_llista_compra, 'return_to' => route('llistes.editar', $llista->id_llista_compra)]) }}">🏷️ {{ $potEditar ? 'Gestionar etiquetes' : 'Veure etiquetes' }}</a>
                 @if($potEditar)
@@ -303,7 +308,7 @@
 
 
     @if($potEditar)
-        <a href="{{ route('productes.create', $llista->id_llista_compra) }}" class="fab-add"><span class="icon-basket" aria-hidden="true">@include('components.icon-basket')</span> Afegir producte</a>
+        <a href="{{ route('productes.create', $llista->id_llista_compra) }}" class="fab-add"><span class="btn-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span> Afegir producte</a>
     @endif
 </div>
 <script>

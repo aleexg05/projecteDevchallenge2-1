@@ -60,30 +60,50 @@
         position: absolute;
         right: 0;
         top: 44px;
-        background: var(--menu-bg-dark);
-        border: 1px solid rgba(255,255,255,0.06);
-        border-radius: 8px;
         min-width: 180px;
         z-index: 4000;
         display: none;
-        box-shadow: 0 10px 24px rgba(0,0,0,0.45);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.12);
         pointer-events: auto;
+        box-sizing: border-box;
     }
 
-    .header-menu-list a { display: block; padding: 12px 14px; color: var(--menu-text-on-dark); text-decoration: none; }
-    .header-menu-list a:hover { background: rgba(255,255,255,0.03); }
+    .header-menu-list a {
+        display: block;
+        padding: 12px 14px;
+        color: var(--text-color);
+        background: var(--card-bg);
+        border-radius: 6px;
+        margin: 0 10px 8px 10px;
+        width: calc(100% - 20px);
+        box-sizing: border-box;
+        text-decoration: none;
+    }
+    .header-menu-list a:hover { background: rgba(15,23,36,0.04); }
 
-    /* Badges for category and tag (same color + larger) */
+    /* Badges for category and tag: page background with black text for contrast */
     .badge {
         display: inline-block;
         padding: 6px 12px;
         border-radius: 999px;
         font-size: 14px;
-        color: var(--grad-primary-1);
-        margin-right: 8px;
-        background: var(--grad-primary-16);
+        color: #000; /* black text */
+        margin-right: 16px; /* increased spacing between badges */
+        margin-top: 8px; /* vertical spacing for stacked badges */
+        background: var(--bg-page); /* match page background */
+        border: 1px solid var(--muted-border);
     }
-    .badge-category, .badge-tag { background: var(--grad-primary-16); color: var(--grad-primary-1); }
+    .badge-category, .badge-tag { background: var(--bg-page); color: #000; border: 1px solid var(--muted-border); }
+
+    /* FAB (Add product) - blue background with white plus icon */
+    .fab-add.btn-save {
+        background: var(--btn-bg-primary) !important; /* primary blue */
+        color: var(--btn-text-primary) !important; /* white */
+        border: none !important;
+        box-shadow: 0 8px 28px rgba(37,99,235,0.12) !important;
+    }
+    .fab-add.btn-save .btn-icon { color: var(--btn-text-primary) !important; background: transparent !important; }
+    .fab-add.btn-save .btn-icon svg { stroke: currentColor; fill: none; }
 
     .product-meta { margin-top: 8px; }
 
@@ -180,13 +200,13 @@
 
     .btn-top-main {
         border: none;
-        background: linear-gradient(135deg, var(--grad-primary-1), var(--grad-primary-2));
-        color: #1a0b2e;
+        background: var(--btn-bg-primary);
+        color: var(--btn-text-primary);
         font-weight: 600;
     }
 
     .btn-top-main:hover {
-        background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+        filter: brightness(0.95);
         color: var(--btn-text-primary);
     }
 
@@ -261,11 +281,11 @@
         width: auto;
         padding: 14px 24px;
         border-radius: 999px;
-        background: linear-gradient(135deg, var(--grad-primary-1), var(--grad-primary-2));
-        color: #0f0a1a;
+        background: var(--btn-bg-primary);
+        color: var(--btn-text-primary);
         font-weight: 700;
         border: none;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.12);
         text-decoration: none;
         font-size: 16px;
         cursor: pointer;
@@ -278,8 +298,27 @@
     /* Smaller basket icon inside the FAB */
     .fab-add .icon-basket svg { width: 18px; height: 18px; margin-right: 8px; vertical-align: middle; }
 
+    /* Make FAB basket icon yellow for product context */
+    .fab-add .icon-basket, .fab-add .icon-basket svg { color: var(--accent-yellow) !important; fill: currentColor !important; }
+
+    /* Ensure FAB + icon is transparent and use a black icon (scoped to this view) */
+    .fab-add .btn-icon { background: transparent !important; color: #000 !important; margin-right: 8px; display:inline-flex; align-items:center; justify-content:center; }
+    .fab-add .btn-icon svg { stroke: currentColor; fill: none; }
+
+    /* FAB for product page: use primary blue background and white icon/text */
+    .fab-add.btn-save {
+        background: var(--btn-bg-primary) !important;
+        color: var(--btn-text-primary) !important;
+        border: none !important;
+        box-shadow: 0 8px 28px rgba(37,99,235,0.12) !important;
+    }
+    .fab-add.btn-save .btn-icon { color: var(--btn-text-primary) !important; background: transparent !important; }
+
+    /* Product icons should be accent yellow */
+    .product-icon { color: var(--accent-yellow) !important; fill: currentColor !important; }
+
     .fab-add:hover {
-        background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+        filter: brightness(0.95);
         color: var(--btn-text-primary);
         transform: translateY(-2px);
     }
@@ -322,14 +361,18 @@
 
     .categoria-menu {
         position: fixed;
-        background: var(--menu-bg-dark);
-        border: 1px solid rgba(255,255,255,0.06);
+        background: var(--bg-page);
+        border: 1px solid var(--muted-border);
         border-radius: 8px;
         min-width: 150px;
+        max-width: calc(100vw - 32px);
+        max-height: 70vh;
         z-index: 2147480000;
         display: none;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
         pointer-events: auto;
+        overflow: auto;
+        box-sizing: border-box;
     }
 
     .categoria-menu-overlay {
@@ -345,29 +388,30 @@
     .categoria-menu a,
     .categoria-menu button {
         display: block;
-        width: 100%;
-        padding: 10px 16px;
+        width: calc(100% - 20px);
+        padding: 10px 14px;
         text-align: left;
         border: none;
-        background: none;
-        color: var(--btn-text-primary);
+        background: var(--card-bg);
+        color: var(--text-color);
         text-decoration: none;
         cursor: pointer;
         font-size: 14px;
         transition: all 0.2s ease;
+        margin: 0 10px 8px 10px;
+        border-radius: 6px;
+        box-sizing: border-box;
     }
 
     .categoria-menu a:hover,
-    .categoria-menu button:hover {
-        background: rgba(255,255,255,0.03);
-    }
+    .categoria-menu button:hover { background: rgba(15,23,36,0.04); }
 </style>
 
 <div class="container py-4">
     <div class="header-actions">
         <h1 class="page-title" style="margin-top: 0; display:flex; align-items:center; justify-content:flex-start;">
             <a href="{{ route('llistes.editar', $llista->id_llista_compra) }}" class="back-arrow">‹</a>
-            <span class="icon-basket" aria-hidden="true">@include('components.icon-basket')</span> Productes
+            <span class="icon-basket product-icon" aria-hidden="true">@include('components.icon-basket')</span> Productes
         </h1>
         <!-- Header menu removed as requested -->
     </div>
@@ -399,7 +443,7 @@
                                 <form action="{{ route('productes.destroy', [$llista->id_llista_compra, $producte->id_producte]) }}" method="POST" onsubmit="return confirm('Segur que vols eliminar aquest producte?');">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit">Eliminar</button>
+                                    <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
                                 </form>
                             </div>
                         </div>
@@ -414,7 +458,7 @@
     @endif
 
     @if($potEditar)
-        <a href="{{ route('productes.create', $llista->id_llista_compra) }}" class="fab-add"><span class="icon-basket" aria-hidden="true">@include('components.icon-basket')</span> Afegir producte</a>
+        <a href="{{ route('productes.create', $llista->id_llista_compra) }}" class="fab-add btn-save"><span class="btn-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span> Afegir producte</a>
     @endif
 
 </div>

@@ -4,18 +4,18 @@
 
 @section('content')
 <div class="container py-4">
-    <h1 class="mb-5 text-center text-primary display-5"><span class="icon-basket" aria-hidden="true">@include('components.icon-basket')</span> Categories i productes</h1>
+    <h1 class="mb-5 text-center text-primary display-5"><span class="icon-basket product-icon" aria-hidden="true">@include('components.icon-basket')</span> Categories i productes</h1>
 
     <!-- Secció de llistes de compra -->
     @auth
     <div class="card shadow-sm mb-5 border border-success-subtle">
         <div class="card-header bg-success-subtle d-flex justify-content-between align-items-center px-4 py-3">
-            <h2 class="h5 mb-0 text-dark">📋 Les meves llistes de compra</h2>
+            <h2 class="h5 mb-0 text-primary-color">📋 Les meves llistes de compra</h2>
             <a href="{{ route('categoria.create') }}" class="btn btn-success btn-sm">
                 <i class="bi bi-plus-circle"></i> Nova categoria
             </a>
         </div>
-        <div class="card-body bg-white px-4 py-3">
+        <div class="card-body bg-card px-4 py-3">
             <div class="row g-3">
                 <div class="col-md-6">
                     <i class="bi bi-list-check fs-4"></i>
@@ -53,13 +53,13 @@
                 </div>
                 <span class="badge bg-secondary">{{ $categoria->productes->count() }} productes</span>
             </div>
-            <div class="card-body bg-white">
+            <div class="card-body bg-card">
                 @if($categoria->productes->count())
                     <ul class="list-group list-group-flush">
                         @foreach($categoria->productes as $producte)
                             <li class="list-group-item d-flex justify-content-between align-items-center">
                                 <div class="d-flex align-items-center gap-3">
-                                    <i class="bi bi-box-seam text-primary fs-5"></i>
+                                    <i class="bi bi-box-seam product-icon fs-5"></i>
                                     <span class="fw-semibold">{{ $producte->nom_producte }}</span>
                                     @if($producte->comprat)
                                         <span class="badge bg-info">Comprat</span>

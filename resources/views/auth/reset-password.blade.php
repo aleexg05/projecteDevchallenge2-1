@@ -49,7 +49,7 @@
         }
 
         /* Text dels spans */
-        .text-sm, .text-gray-600 {
+        .text-sm, .text-muted {
             color: var(--text-color) !important;
         }
 

@@ -19,7 +19,7 @@
         }
 
         /* Text dels spans */
-        .text-sm, .text-gray-600, .text-green-600 {
+        .text-sm, .text-muted, .text-green-600 {
             color: var(--text-color) !important;
         }
 
