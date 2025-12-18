@@ -191,4 +191,83 @@ class EtiquetaController extends Controller
         
         return view('etiquetas.create', compact('returnTo', 'id_llista'));
     }
+
+    public function editar(Request $request, $id_etiqueta)
+    {
+        $id_llista = $request->query('id_llista');
+        if ($id_llista) {
+            $llista = LlistaCompra::findOrFail($id_llista);
+            if (!$this->potEditar($llista)) {
+                abort(403, 'No tens permisos per editar etiquetes en aquesta llista');
+            }
+            $etiqueta = Etiqueta::where(function($q) use ($llista) {
+                $q->where('user_id', $llista->user_id)
+                  ->orWhereNull('user_id')
+                  ->orWhere('id_llista_compra', $llista->id_llista_compra);
+            })->findOrFail($id_etiqueta);
+        } else {
+            $etiqueta = Etiqueta::where(function($q){
+                $q->where('user_id', auth()->id())
+                  ->orWhereNull('user_id');
+            })->findOrFail($id_etiqueta);
+        }
+
+        $returnTo = $request->query('return_to');
+
+        return view('etiquetas.editar', compact('etiqueta', 'returnTo'));
+    }
+
+    public function actualitzar(Request $request, $id_etiqueta)
+    {
+        $request->validate([
+            'etiqueta_producte' => 'required|string|max:100',
+            'return_to' => 'nullable|url',
+            'id_llista' => 'nullable|exists:llistes_compra,id_llista_compra',
+        ]);
+
+        $id_llista = $request->input('id_llista');
+        // Garantir que $llista està definit per evitar errors quan no s'envia id_llista
+        $llista = null;
+        if ($id_llista) {
+            $llista = LlistaCompra::findOrFail($id_llista);
+            if (!$this->potEditar($llista)) {
+                abort(403, 'No tens permisos per actualitzar etiquetes en aquesta llista');
+            }
+            $etiqueta = Etiqueta::where(function($q) use ($llista) {
+                $q->where('user_id', $llista->user_id)
+                  ->orWhereNull('user_id')
+                  ->orWhere('id_llista_compra', $llista->id_llista_compra);
+            })->findOrFail($id_etiqueta);
+        } else {
+            $etiqueta = Etiqueta::where(function($q){
+                $q->where('user_id', auth()->id())
+                  ->orWhereNull('user_id');
+            })->findOrFail($id_etiqueta);
+        }
+
+        // Validar duplicats similar a store
+        $etiquetaExistent = Etiqueta::where('etiqueta_producte', $request->etiqueta_producte)
+            ->where(function ($query) use ($llista) {
+                if ($llista) {
+                    $query->whereNull('user_id')
+                          ->orWhere('user_id', $llista->user_id)
+                          ->orWhere('id_llista_compra', $llista->id_llista_compra);
+                } else {
+                    $query->where('user_id', auth()->id())
+                          ->orWhereNull('user_id');
+                }
+            })
+            ->where('id_etiqueta', '<>', $id_etiqueta)
+            ->exists();
+
+        if ($etiquetaExistent) {
+            return back()->withErrors(['etiqueta_producte' => 'Ja existeix una etiqueta amb aquest nom.'])->withInput();
+        }
+
+        $etiqueta->etiqueta_producte = $request->etiqueta_producte;
+        $etiqueta->save();
+
+        $returnTo = $request->input('return_to');
+        return $returnTo ? redirect($returnTo) : redirect()->route('etiquetas.index');
+    }
 }

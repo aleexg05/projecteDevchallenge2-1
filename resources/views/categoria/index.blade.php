@@ -4,6 +4,11 @@
 
 @section('content')
 <style>
+    /* Base text color (tema) */
+    * {
+        color: var(--text-color);
+    }
+
     /* Botó de crear categoria més avall i a la dreta */
     .create-button {
         text-align: right;
@@ -13,13 +18,12 @@
 
     /* Botons generals */
     .btn {
-        padding: 12px 20px;
         border-radius: 6px;
         font-size: 15px;
         text-decoration: none;
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        background-color: rgba(255, 255, 255, 0.1);
-        color: #fff;
+        border: 1px solid var(--muted-border);
+        background-color: var(--btn-bg-default);
+        color: var(--btn-text-default);
         transition: all 0.2s ease;
         display: inline-block;
         margin-left: 20px;
@@ -70,7 +74,7 @@
     }
     .btn-outline-danger:hover {
         background-color: #ef4444;
-        color: #fff;
+        color: var(--btn-text-primary);
     }
 
     /* Botons d'acció coherents (crear / tornar) */
@@ -79,8 +83,8 @@
         border-radius: 6px;
         font-size: 15px;
         text-decoration: none;
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        color: #fff;
+        border: 1px solid var(--muted-border);
+        color: var(--btn-text-primary);
         transition: all 0.2s ease;
         display: inline-block;
         margin-left: 12px;
@@ -100,7 +104,7 @@
 
     .btn-top-main:hover {
         background: linear-gradient(135deg, #8b5cf6, #3b82f6);
-        color: #fff;
+        color: var(--btn-text-primary);
     }
 
     .btn-top-secondary {
@@ -122,13 +126,13 @@
     }
     .btn-main:hover {
         background: linear-gradient(135deg, #8b5cf6, #3b82f6);
-        color: #fff;
+        color: var(--btn-text-primary);
     }
 
     #nomCategoria {
         margin-left: 20px;
         margin-bottom: 40px;
-        color: #ffffff;
+        color: var(--text-color);
         font-size: 18px;
     }
 
@@ -137,16 +141,15 @@
     }
 
     .list-group-item {
-        border: 1px solid rgba(255, 255, 255, 0.2);
+        border: 1px solid var(--muted-border);
         border-radius: 8px;
-        background: rgba(255, 255, 255, 0.05);
-        backdrop-filter: blur(10px);
+        background: var(--card-bg);
         transition: all 0.3s ease;
     }
 
     .list-group-item:hover {
-        background: rgba(255, 255, 255, 0.1);
-        box-shadow: 0 4px 12px rgba(167, 139, 250, 0.3);
+        background: var(--card-bg);
+        box-shadow: 0 4px 12px rgba(167, 139, 250, 0.08);
         transform: translateX(5px);
     }
 
@@ -159,10 +162,9 @@
 
     .alert {
         border-radius: 8px;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        background: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(10px);
-        color: #fff;
+        border: 1px solid var(--muted-border);
+        background: rgba(0,0,0,0.03);
+        color: var(--text-color);
     }
 
     .alert-success {
@@ -176,70 +178,287 @@
     }
 
     h1 {
-        color: #ffffff;
-        text-align: center;
+        color: var(--text-color) !important;
+        text-align: left;
         margin-bottom: 30px;
-        font-weight: 600;
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        font-weight: 700;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
+        font-size: 28px !important;
+        margin-top: 16px;
+        display: flex !important;
+        align-items: center;
+        gap: 16px;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    .min-h-screen {
+        min-height: auto !important;
+    }
+
+    .back-arrow {
+        color: #a78bfa;
+        text-decoration: none;
+        font-size: 28px;
+        font-weight: 300;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .back-arrow:hover {
+        color: #60a5fa;
+        transform: translateX(-4px);
     }
 
     .container {
         max-width: 1200px;
         margin: 0 auto;
     }
+
+    .create-button {
+        display: none !important;
+    }
+
+    .fab-create {
+        position: fixed;
+        bottom: 32px;
+        right: 32px;
+        width: auto;
+        padding: 14px 24px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #a78bfa, #60a5fa);
+        color: #0f0a1a;
+        font-weight: 700;
+        border: none;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+        text-decoration: none;
+        font-size: 16px;
+        cursor: pointer;
+        z-index: 2000;
+        transition: all 0.3s ease;
+    }
+
+    .fab-create:hover {
+        background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+        color: var(--btn-text-primary);
+        transform: translateY(-2px);
+    }
+
+    .category-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .menu-btn-categoria {
+        background: none;
+        border: none;
+        color: var(--icon-color);
+        font-size: 20px;
+        cursor: pointer;
+        padding: 4px 8px;
+        transition: all 0.2s ease;
+    }
+
+    .menu-btn-categoria:hover {
+        transform: scale(1.1);
+        color: var(--icon-color);
+        background: rgba(0,0,0,0.03);
+    }
+
+    .categoria-menu {
+        position: fixed;
+        background: var(--menu-bg-dark);
+        border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 8px;
+        min-width: 150px;
+        z-index: 2147480000;
+        display: none;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        pointer-events: auto;
+    }
+
+    .categoria-menu-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 2147479000;
+        display: none;
+    }
+
+    .categoria-menu a,
+    .categoria-menu button {
+        display: block;
+        width: 100%;
+        padding: 10px 16px;
+        text-align: left;
+        border: none;
+        background: none;
+        color: var(--btn-text-primary);
+        text-decoration: none;
+        cursor: pointer;
+        font-size: 14px;
+        transition: all 0.2s ease;
+    }
+
+    .categoria-menu a:hover,
+    .categoria-menu button:hover {
+        background: rgba(167, 139, 250, 0.2);
+    }
+
+    .categoria-menu a:first-child {
+        border-radius: 8px 8px 0 0;
+    }
+
+    .categoria-menu a:last-child,
+    .categoria-menu button:last-child {
+        border-radius: 0 0 8px 8px;
+    }
+
+    .categoria-menu form button {
+        width: 100%;
+        padding: 10px 16px;
+        text-align: left;
+        color: #ef4444;
+    }
+
+    .categoria-menu form button:hover {
+        background: rgba(239, 68, 68, 0.2);
+    }
+
+    @media (max-width: 768px) {
+        .fab-create {
+            bottom: 16px;
+            right: 16px;
+            padding: 12px 16px;
+            font-size: 14px;
+        }
+    }
 </style>
 
-<div class="container py-4">
-    <h1 class="mb-4 text-center">
-        🏷️ Categories de la llista: {{ $llista->nom }}
+<div class="container" style="padding-top: 80px; padding-bottom: 0;">
+    <h1 class="page-title" style="margin-top: 0;">
+        <a href="{{ route('llistes.editar', $llista->id_llista_compra) }}" class="back-arrow">‹</a>
+        📋 Categories
     </h1>
 
     @if(session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
     @endif
 
-    <!-- Botó de crear categoria -->
-    <div class="create-button">
-        @if($potEditar)
-            <a href="{{ route('categories.create', $llista->id_llista_compra) }}" class="btn-top btn-top-main">+ Crear categoria</a>
-        @endif
-        <a href="{{ route('llistes.editar', $llista->id_llista_compra) }}" class="btn-top btn-top-secondary">← Tornar a la llista</a>
-    </div>
    
 
     <!-- Categories -->
     @if($categories->count())
         <div class="category-grid">
             @foreach($categories as $categoria)
-                <div class="list-group-item d-flex justify-content-between align-items-center">
-                    <strong id="nomCategoria">{{ $categoria->nom_categoria }}</strong>
-                    @if($potEditar)
-                        <div class="d-flex gap-2">
-                            <a id="botoEditar" href="{{ route('categories.editar', $categoria->id_categoria) }}" class="btn btn-sm btn-outline-warning">
-                                Editar
-                            </a>
-                            <form action="{{ route('categories.eliminar', $categoria->id_categoria) }}" method="POST" onsubmit="return confirm('Segur que vols eliminar aquesta categoria?');">
-                                @csrf
-                                @method('DELETE')
-                                <button id="botoEliminar" type="submit" class="btn btn-sm btn-outline-danger">
-                                    Eliminar
-                                </button>
-                            </form>
-                        </div>
-                    @endif
+                <div class="list-group-item">
+                    <div class="category-header">
+                        <strong id="nomCategoria">{{ $categoria->nom_categoria }}</strong>
+                        @if($potEditar)
+                            <div style="position: relative;">
+                                <button class="menu-btn-categoria" onclick="toggleCategoriaMenu(event, 'menu-{{ $categoria->id_categoria }}')">⋮</button>
+                                <div id="menu-{{ $categoria->id_categoria }}" class="categoria-menu">
+                                    <a href="{{ route('categories.editar', $categoria->id_categoria) }}">Editar</a>
+                                    <form action="{{ route('categories.eliminar', $categoria->id_categoria) }}" method="POST" onsubmit="return confirm('Segur que vols eliminar aquesta categoria?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit">Eliminar</button>
+                                    </form>
+                                </div>
+                            </div>
+                        @endif
+                    </div>
                 </div>
             @endforeach
         </div>
     @else
         <div class="alert alert-info text-center">
             @if($potEditar)
-                No hi ha categories creades per aquesta llista. <a href="{{ route('categories.create', $llista->id_llista_compra) }}" style="color: #a78bfa; text-decoration: underline;">Crea una nova categoria</a>.
+                No hi ha categories creades per aquesta llista. <a href="{{ route('categories.create', $llista->id_llista_compra) }}" style="color: var(--grad-primary-1); text-decoration: underline;">Crea una nova categoria</a>.
             @else
                 No hi ha categories creades per aquesta llista.
             @endif
         </div>
     @endif
 
-   
+    @if($potEditar)
+        <a href="{{ route('categories.create', $llista->id_llista_compra) }}" class="fab-create">➕ Crear categoria</a>
+    @endif
 </div>
-@endsection
+
+<script>
+    function toggleCategoriaMenu(event, menuId) {
+        event.stopPropagation();
+        const menu = document.getElementById(menuId);
+        const overlay = document.getElementById('categoria-menu-overlay');
+        const isOpen = menu.style.display === 'block';
+        
+        document.querySelectorAll('.categoria-menu').forEach(m => {
+            if (m.style.display === 'block') {
+                const phId = m.id + '-ph';
+                const placeholder = document.getElementById(phId);
+                if (placeholder) {
+                    placeholder.parentNode.insertBefore(m, placeholder);
+                    placeholder.remove();
+                }
+            }
+            m.style.display = 'none';
+        });
+        overlay.style.display = 'none';
+        
+        if (!isOpen) {
+            const btn = event.currentTarget;
+            const rect = btn.getBoundingClientRect();
+            menu.style.display = 'block';
+            menu.style.zIndex = '2147480000';
+            menu.style.pointerEvents = 'auto';
+            
+            const placeholderId = menuId + '-ph';
+            let placeholder = document.getElementById(placeholderId);
+            if (!placeholder) {
+                placeholder = document.createElement('span');
+                placeholder.id = placeholderId;
+                menu.parentNode.insertBefore(placeholder, menu);
+            }
+            document.body.appendChild(menu);
+            
+            const menuWidth = menu.offsetWidth || 150;
+            const menuHeight = menu.offsetHeight || 100;
+            let left = rect.right - menuWidth;
+            if (left < 8) left = 8;
+            if (left + menuWidth > window.innerWidth - 8) {
+                left = window.innerWidth - menuWidth - 8;
+            }
+            let top = rect.bottom + 8;
+            if (top + menuHeight > window.innerHeight - 8) {
+                top = window.innerHeight - menuHeight - 8;
+            }
+            menu.style.left = `${left}px`;
+            menu.style.top = `${top}px`;
+            
+            overlay.style.display = 'block';
+            overlay.onclick = function() {
+                const phId = menuId + '-ph';
+                const placeholder = document.getElementById(phId);
+                if (placeholder) {
+                    placeholder.parentNode.insertBefore(menu, placeholder);
+                    placeholder.remove();
+                }
+                menu.style.display = 'none';
+                overlay.style.display = 'none';
+            };
+        }
+    }
+    
+    document.addEventListener('click', function() {
+        document.querySelectorAll('.categoria-menu').forEach(m => m.style.display = 'none');
+        document.getElementById('categoria-menu-overlay').style.display = 'none';
+    });
+</script>
+<div id="categoria-menu-overlay" class="categoria-menu-overlay"></div>

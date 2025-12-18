@@ -1,4 +1,4 @@
-<nav x-data="{ open: false }" class="bg-transparent border-b border-white/20" style="background: rgba(26, 11, 46, 0.8); backdrop-filter: blur(10px);">
+<nav x-data="{ open: false }" class="bg-transparent border-b border-white/20" style="background: var(--menu-bg-dark); backdrop-filter: blur(10px);">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
@@ -33,7 +33,7 @@
                     </x-slot>
 
                     <x-slot name="content">
-                        <x-dropdown-link :href="route('profile.edit')" class="text-gray-700 hover:bg-gray-100">
+                        <x-dropdown-link :href="route('profile.edit')" class="dropdown-link">
                             {{ __('Profile') }}
                         </x-dropdown-link>
 
@@ -44,7 +44,7 @@
                             <x-dropdown-link :href="route('logout')"
                                     onclick="event.preventDefault();
                                                 this.closest('form').submit();"
-                                    class="text-gray-700 hover:bg-gray-100">
+                                    class="dropdown-link">
                                 {{ __('Log Out') }}
                             </x-dropdown-link>
                         </form>
@@ -65,9 +65,9 @@
     </div>
 
     <!-- Responsive Navigation Menu -->
-    <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden" style="background: rgba(26, 11, 46, 0.95);">
+    <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden" style="background: var(--menu-bg-dark);">
         <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" class="text-white hover:bg-white/10">
+            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" class="responsive-link">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
         </div>
@@ -80,7 +80,7 @@
             </div>
 
             <div class="mt-3 space-y-1">
-                <x-responsive-nav-link :href="route('profile.edit')" class="text-white hover:bg-white/10">
+                <x-responsive-nav-link :href="route('profile.edit')" class="responsive-link">
                     {{ __('Profile') }}
                 </x-responsive-nav-link>
 
@@ -91,7 +91,7 @@
                     <x-responsive-nav-link :href="route('logout')"
                             onclick="event.preventDefault();
                                         this.closest('form').submit();"
-                            class="text-white hover:bg-white/10">
+                            class="responsive-link">
                         {{ __('Log Out') }}
                     </x-responsive-nav-link>
                 </form>

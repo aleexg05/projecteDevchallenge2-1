@@ -6,40 +6,37 @@
 <style>
     /* Títols */
     h1, h2, h3, h4, h5 {
-        color: #ffffff;
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-    }
+    color: var(--text-color);
+    text-shadow: none;
+}
 
-    /* Text general */
-    body, p, label, span, div {
-        color: #ffffff;
-    }
-
+/* Text general */
+body, p, label, span, div {
+    color: var(--text-color);
     /* Formularis */
     .form-control, input, textarea, select {
-        background: rgba(255, 255, 255, 0.1);
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        color: #ffffff;
-        backdrop-filter: blur(10px);
+        background: var(--select-bg);
+        border: 1px solid var(--muted-border);
+        color: var(--text-color);
         padding: 10px 15px;
         border-radius: 6px;
         transition: all 0.2s ease;
     }
 
     .form-control::placeholder {
-        color: rgba(255, 255, 255, 0.5);
+        color: rgba(2,2,2,0.45);
     }
 
     .form-control:focus {
-        background: rgba(255, 255, 255, 0.15);
-        border-color: #a78bfa;
-        color: #ffffff;
-        box-shadow: 0 0 0 0.2rem rgba(167, 139, 250, 0.25);
+        background: var(--select-bg);
+        border-color: var(--btn-bg-primary);
+        color: var(--text-color);
+        box-shadow: 0 0 0 0.08rem rgba(33,150,245,0.12);
         outline: none;
     }
 
     .form-label {
-        color: #ffffff;
+        color: var(--text-color);
         font-weight: 500;
         margin-bottom: 8px;
     }
@@ -50,9 +47,9 @@
         border-radius: 6px;
         font-size: 14px;
         text-decoration: none;
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        background-color: rgba(255, 255, 255, 0.1);
-        color: #fff;
+        border: 1px solid var(--muted-border);
+        background-color: var(--btn-bg-default);
+        color: var(--btn-text-default);
         transition: all 0.2s ease;
         display: inline-block;
         margin-right: 10px;
@@ -66,13 +63,13 @@
 
     .btn-outline-primary,
     .btn-primary {
-        border-color: #a78bfa;
-        color: #a78bfa;
-        background-color: rgba(167, 139, 250, 0.1);
+        border-color: var(--grad-primary-1);
+        color: var(--grad-primary-1);
+        background-color: var(--grad-primary-10);
     }
     .btn-outline-primary:hover,
     .btn-primary:hover {
-        background-color: #a78bfa;
+        background-color: var(--grad-primary-1);
         color: #1a0b2e;
     }
 
@@ -100,7 +97,7 @@
     }
 </style>
 <div class="container py-4">
-    <h1 class="mb-4">✏️ Canviar nom de la llista</h1>
+    <h1 class="mb-4">Canviar nom de la llista</h1>
 
     <form action="{{ route('llistes.actualitzar', $llista->id_llista_compra) }}" method="POST">
         @csrf
@@ -112,8 +109,8 @@
         </div>
 
         <div class="text-center mt-4">
-            <button type="submit" class="btn btn-primary">✅ Desar canvis</button>
-            <a href="{{ route('llistes.editar', $llista->id_llista_compra) }}" class="btn btn-secondary">❌ Cancel·lar</a>
+            <button type="submit" class="btn btn-primary">Desar canvis</button>
+            <a href="{{ route('llistes.editar', $llista->id_llista_compra) }}" class="btn btn-secondary">Cancel·lar</a>
         </div>
     </form>
 </div>

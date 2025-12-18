@@ -12,7 +12,17 @@
         margin-bottom: 40px;
     }
 
-    /* Botó de crear llista més avall i a la dreta */
+    /* Header actions: title + create button */
+    .header-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+    }
+    .header-actions h1 { margin: 0; font-size: 32px; font-weight: 700; color: var(--text-color); }
+    .header-actions .actions { display:flex; gap: 12px; align-items: center; }
+
+    /* Botó de crear llista (legacy) */
     .create-button {
         text-align: right;
         margin-right: 60px;
@@ -21,13 +31,12 @@
 
     /* Botons generals */
     .btn {
-        padding: 12px 20px;
         border-radius: 6px;
         font-size: 15px;
         text-decoration: none;
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        background-color: rgba(255, 255, 255, 0.1);
-        color: #fff;
+        border: 1px solid var(--muted-border);
+        background: var(--btn-bg-default);
+        color: var(--btn-text-default);
         transition: all 0.2s ease;
         display: inline-block;
         margin-left: 20px;
@@ -42,25 +51,25 @@
 
     /* Variants minimalistes */
     .btn-outline-primary {
-        border-color: #a78bfa;
-        color: #a78bfa;
-        background-color: rgba(167, 139, 250, 0.1);
+        border-color: var(--grad-primary-1);
+        color: var(--grad-primary-1);
+        background-color: var(--grad-primary-10);
     }
 
     .btn-outline-primary:hover {
-        background-color: #a78bfa;
+        background-color: var(--grad-primary-1);
         color: #1a0b2e;
     }
 
     .btn-outline-primary.active {
-        background-color: #a78bfa;
+        background-color: var(--grad-primary-1);
         color: #1a0b2e;
     }
 
     .btn-outline-secondary {
         border-color: #60a5fa;
         color: #60a5fa;
-        background-color: rgba(96, 165, 250, 0.1);
+        background-color: rgba(96, 165, 250, 0.06);
     }
 
     .btn-outline-secondary:hover {
@@ -92,7 +101,7 @@
 
     .btn-outline-danger:hover {
         background-color: #ef4444;
-        color: #fff;
+        color: var(--btn-text-primary);
     }
 
     .btn-outline-orange {
@@ -103,25 +112,75 @@
 
     .btn-outline-orange:hover {
         background-color: #fb923c;
-        color: #fff;
+        color: var(--btn-text-primary);
     }
 
     .btn-main {
         border: none;
-        background: linear-gradient(135deg, #a78bfa, #60a5fa);
-        color: #1a0b2e;
+        background: var(--btn-bg-primary);
+        color: var(--btn-text-primary);
         font-weight: 600;
     }
 
     .btn-main:hover {
         background: linear-gradient(135deg, #8b5cf6, #3b82f6);
-        color: #fff;
+        color: var(--btn-text-primary);
     }
+
+    /* Floating action button (Create) */
+    .fab-add {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        width: auto;
+        padding: 12px 20px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--grad-primary-1), var(--grad-primary-2));
+        color: #0f0a1a;
+        font-weight: 700;
+        border: none;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+        text-decoration: none;
+        font-size: 15px;
+        cursor: pointer;
+        z-index: 2000;
+        transition: all 0.25s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .fab-add:hover { transform: translateY(-4px); color: var(--btn-text-primary); }
+
+    @media (max-width: 768px) {
+        .fab-add { right: 16px; bottom: 16px; padding: 10px 14px; font-size: 14px; }
+    }
+
+    /* Top action buttons (consistent with other index views) */
+    .btn-top {
+        padding: 12px 20px;
+        border-radius: 6px;
+        font-size: 15px;
+        text-decoration: none;
+        border: 1px solid var(--muted-border);
+        color: var(--btn-text-primary);
+        transition: all 0.2s ease;
+        display: inline-block;
+        margin-left: 12px;
+    }
+
+    .btn-top:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.3); }
+
+    .btn-top-main { border: none; background: linear-gradient(135deg,var(--grad-primary-1),var(--grad-primary-2)); color: #1a0b2e; font-weight: 600; }
+    .btn-top-main:hover { background: linear-gradient(135deg,var(--grad-alt-1),var(--grad-alt-2)); color: var(--btn-text-primary); }
+
+    .btn-top-secondary { border-color: var(--grad-primary-2); color: var(--grad-primary-2); background-color: rgba(96,165,250,0.1); }
+    .btn-top-secondary:hover { background-color: #60a5fa; color: #0f3460; }
 
     #nomLlista {
         margin-left: 20px;
         margin-bottom: 40px;
-        color: #ffffff;
+        color: var(--text-color);
         font-size: 18px;
     }
 
@@ -130,43 +189,41 @@
     }
 
     .list-group-item {
-        border: 1px solid rgba(255, 255, 255, 0.2);
+        border: 1px solid var(--muted-border);
         border-radius: 8px;
         margin-bottom: 12px;
-        background: rgba(255, 255, 255, 0.05);
-        backdrop-filter: blur(10px);
+        background: var(--card-bg);
         transition: all 0.3s ease;
     }
 
     .list-group-item:hover {
-        background: rgba(255, 255, 255, 0.1);
-        box-shadow: 0 4px 12px rgba(167, 139, 250, 0.3);
+        background: var(--card-bg);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
         transform: translateX(5px);
     }
 
     .alert {
         border-radius: 8px;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        background: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(10px);
-        color: #fff;
+        border: 1px solid var(--muted-border);
+        background: rgba(0,0,0,0.02);
+        color: var(--text-color);
     }
 
     .alert a {
-        color: #a78bfa;
+        color: var(--btn-bg-primary);
         text-decoration: underline;
     }
 
     .alert a:hover {
-        color: #c4b5fd;
+        color: rgba(33,150,245,0.95);
     }
 
     h1 {
-        color: #ffffff;
+        color: var(--text-color);
         text-align: center;
         margin-bottom: 30px;
         font-weight: 600;
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        text-shadow: none;
     }
 
     .container {
@@ -188,19 +245,226 @@
     .section.active {
         display: block;
     }
+
+    /* Vista mòbil: amaguem pestanyes i mostrem una llista unificada */
+    .mobile-llistes {
+        display: none;
+    }
+
+    .mobile-menu-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0);
+        display: none;
+        z-index: 2147479000; /* sota el menú */
+        pointer-events: auto;
+    }
+
+    @media (max-width: 768px) {
+        .list-group {
+            position: relative;
+            overflow: visible;
+            z-index: 1;
+        }
+
+        .button-group,
+        #seccio-meves,
+        #seccio-compartides {
+            display: none !important;
+        }
+
+        .mobile-llistes {
+            display: block;
+        }
+
+        .create-button {
+            margin: 0 0 20px 0;
+            text-align: left;
+        }
+
+        h1 {
+            margin-bottom: 16px;
+        }
+
+        /* Use margins for lateral spacing on mobile and keep minimal inner padding */
+        .list-group-item {
+            margin: 0 14px 12px 14px; /* top/right/bottom/left */
+            padding: 16px; /* increased inner padding for better touch and spacing */
+            border-radius: 10px;
+        }
+
+        /* Shared lists: reserve inner space to avoid overlap with the actions button */
+        .list-group-item.shared {
+            position: relative;
+            cursor: pointer;
+            z-index: 2;
+            overflow: visible;
+            transform: none !important;
+            box-shadow: none !important;
+            margin: 0 14px 12px 14px; /* same lateral margin */
+            padding: 16px 80px 16px 16px; /* larger right padding to keep text clear of the menu button */
+            border-radius: 10px;
+        }
+
+        /* Ensure names and meta keep consistent left spacing */
+        #nomLlista { margin-left: 0; font-size: 16px; display:block; }
+        .llista-info { margin-left: 0; margin-top: 6px; font-size: 13px; }
+
+        .mobile-actions-container {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            z-index: 9998;
+        }
+
+        .mobile-actions-btn {
+            background: none;
+            border: none;
+            color: var(--btn-text-primary);
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: background 0.2s ease;
+        }
+
+        .mobile-actions-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-actions-menu {
+            position: fixed;
+            left: auto; /* la posició la calcula el JS en funció del botó */
+            top: 0;
+            background: rgba(26, 26, 46, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 8px 0;
+            min-width: 180px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            display: none;
+            z-index: 2147480000;
+            overflow: visible;
+            pointer-events: auto;
+        }
+
+        /* Mobile-specific visibility tweaks */
+        /* Hide the top-right create button next to the title on small screens */
+        .header-actions .actions { display: none !important; }
+        /* Remove the duplicate small title in mobile list view so only the main header remains */
+        .mobile-llistes h1 { display: none !important; }
+
+        .mobile-actions-menu a,
+        .mobile-actions-menu button {
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            color: var(--btn-text-primary);
+            padding: 10px 14px;
+            font-size: 14px;
+            display: block;
+        }
+
+        .mobile-actions-menu a:hover,
+        .mobile-actions-menu button:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .mobile-actions-menu form {
+            margin: 0;
+        }
+    }
 </style>
 
 <div class="container py-4">
+    <!-- Header: title + create -->
+    <div class="header-actions">
+        <h1 class="page-title">Les meves llistes</h1>
+        <div class="actions">
+            <a href="{{ route('llistes.create') }}" class="btn-top btn-top-main">+ Crear llista</a>
+        </div>
+    </div>
+
     <!-- Botons principals -->
     <div class="button-group text-center mb-5">
         <a href="#" class="btn btn-outline-primary" onclick="mostrarSeccio('meves'); return false;" id="btn-meves">Les meves llistes</a>
-        <a href="#" class="btn btn-outline-secondary" onclick="mostrarSeccio('compartides'); return false;" id="btn-compartides">Llistes compartides amb mi</a>
+ 
     </div>
 
-    <!-- Botó de crear llista -->
-    <div class="create-button">
-        <a href="{{ route('llistes.create') }}" class="btn btn-main">+ Crear llista</a>
+    <!-- Vista unificada per a mòbil -->
+    <div class="mobile-llistes">
+        <h1>Les meves llistes</h1>
+
+        <div id="mobile-menu-overlay" class="mobile-menu-overlay"></div>
+
+        @php
+            $totesLlistes = [];
+            foreach ($llistes as $llista) {
+                $totesLlistes[] = ['tipus' => 'meva', 'llista' => $llista];
+            }
+            foreach ($llistesCompartides as $llista) {
+                $totesLlistes[] = ['tipus' => 'compartida', 'llista' => $llista];
+            }
+        @endphp
+
+        @if(count($totesLlistes))
+        <ul class="list-group">
+            @foreach($totesLlistes as $index => $item)
+            @php $llista = $item['llista']; @endphp
+            <li class="list-group-item d-flex justify-content-between align-items-center {{ $item['tipus'] === 'compartida' ? 'shared' : '' }}" onclick="window.location='{{ route('llistes.editar', $llista->id_llista_compra) }}'">
+                <div>
+                    <strong id="nomLlista">{{ $llista->nom }}</strong>
+                    <div class="llista-info">
+                        {{ $llista->productes->count() }} productes
+                        @if($item['tipus'] === 'compartida')
+                            @if($llista->pivot->rol === 'visualitzador')
+                                · <span style="color: #60a5fa;">👁️ Visualitzador</span>
+                            @else
+                                · <span style="color: var(--grad-primary-1);">✏️ Administrador</span>
+                            @endif
+                        @else
+                            @if($llista->usuarisCompartits && $llista->usuarisCompartits->count() > 0)
+                            · Compartida amb {{ $llista->usuarisCompartits->count() }} {{ $llista->usuarisCompartits->count() == 1 ? 'persona' : 'persones' }}
+                            @endif
+                        @endif
+                    </div>
+                </div>
+                <div class="mobile-actions-container" onclick="event.stopPropagation();">
+                    <button class="mobile-actions-btn" aria-label="Més opcions" onclick="toggleMobileMenu(event, 'menu-{{ $index }}')">⋮</button>
+                    <div id="menu-{{ $index }}" class="mobile-actions-menu">
+                        @if($item['tipus'] === 'meva')
+                            <a href="{{ route('llistes.editarNom', $llista->id_llista_compra) }}">Canviar nom</a>
+                            <a href="{{ route('llistes.compartir.mostrar', $llista->id_llista_compra) }}">Compartir</a>
+                            <form action="{{ route('llistes.eliminar', $llista->id_llista_compra) }}" method="POST" onsubmit="return confirm('Segur que vols eliminar aquesta llista?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit">Eliminar</button>
+                            </form>
+                        @else
+                            <form action="{{ route('llistes.sortir', $llista->id_llista_compra) }}" method="POST" onsubmit="return confirm('Estàs segur que vols sortir d\'aquesta llista compartida?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit">Sortir</button>
+                            </form>
+                        @endif
+                    </div>
+                </div>
+            </li>
+            @endforeach
+        </ul>
+        @else
+        <div class="alert alert-info text-center">
+            No tens cap llista disponible.
+        </div>
+        @endif
     </div>
+
+    <!-- Floating create button (bottom-right) -->
+    <a href="{{ route('llistes.create') }}" class="fab-add">➕ Crear llista</a>
 
     @if(session('success'))
     <div class="alert alert-success">{{ session('success') }}</div>
@@ -251,15 +515,15 @@
         @if($llistesCompartides->count())
         <ul class="list-group">
             @foreach($llistesCompartides as $llista)
-            <li class="list-group-item d-flex justify-content-between align-items-center">
+            <li class="list-group-item d-flex justify-content-between align-items-center shared">
                 <div>
                     <strong id="nomLlista">{{ $llista->nom }}</strong>
                     <div class="llista-info">
-                        Propietari: {{ $llista->creador->name }} · {{ $llista->productes->count() }} productes
+                        {{ $llista->productes->count() }} productes
                         @if($llista->pivot->rol === 'visualitzador')
                             · <span style="color: #60a5fa;">👁️ Visualitzador</span>
                         @else
-                            · <span style="color: #a78bfa;">✏️ Administrador</span>
+                            · <span style="color: var(--grad-primary-1);">✏️ Administrador</span>
                         @endif
                     </div>
                 </div>
@@ -308,5 +572,86 @@
 
     // Activar el botó "Les meves llistes" per defecte
     document.getElementById('btn-meves').classList.add('active');
+</script>
+<script>
+    // Toggle menú de tres punts en mòbil
+    function toggleMobileMenu(event, menuId) {
+        event.stopPropagation();
+        const menu = document.getElementById(menuId);
+        const overlay = document.getElementById('mobile-menu-overlay');
+        const isOpen = menu.style.display === 'block';
+
+        // Tancar altres menús i restaurar-los
+        document.querySelectorAll('.mobile-actions-menu').forEach(m => {
+            if (m.style.display === 'block') {
+                const phId = m.id + '-ph';
+                const placeholder = document.getElementById(phId);
+                if (placeholder) {
+                    placeholder.parentNode.insertBefore(m, placeholder);
+                    placeholder.remove();
+                }
+            }
+            m.style.display = 'none';
+        });
+        if (overlay) overlay.style.display = 'none';
+
+        if (!isOpen) {
+            // Obrim el menú i calculem posició relativa al botó (viewport)
+            const btn = event.currentTarget;
+            const rect = btn.getBoundingClientRect();
+            menu.style.display = 'block';
+            menu.style.zIndex = '2147480000';
+            menu.style.pointerEvents = 'auto';
+
+            // Mou el menú al body per evitar stacking contexts, guardant placeholder
+            const placeholderId = menuId + '-ph';
+            let placeholder = document.getElementById(placeholderId);
+            if (!placeholder) {
+                placeholder = document.createElement('span');
+                placeholder.id = placeholderId;
+                menu.parentNode.insertBefore(placeholder, menu);
+            }
+            document.body.appendChild(menu);
+            if (overlay) overlay.style.display = 'block';
+
+            // Necessitem ample/alt després de mostrar-lo
+            const menuWidth = menu.offsetWidth || 200;
+            const menuHeight = menu.offsetHeight || 120;
+            let left = rect.right - menuWidth;
+            if (left < 8) left = 8;
+            if (left + menuWidth > window.innerWidth - 8) {
+                left = window.innerWidth - menuWidth - 8;
+            }
+            let top = rect.bottom + 8;
+            if (top + menuHeight > window.innerHeight - 8) {
+                top = window.innerHeight - menuHeight - 8;
+            }
+            menu.style.left = `${left}px`;
+            menu.style.top = `${top}px`;
+        } else {
+            const placeholder = document.getElementById(menuId + '-ph');
+            if (placeholder) {
+                placeholder.parentNode.insertBefore(menu, placeholder);
+                placeholder.remove();
+            }
+            menu.style.display = 'none';
+            if (overlay) overlay.style.display = 'none';
+        }
+    }
+
+    // Tancar menús si fas clic fora
+    document.addEventListener('click', () => {
+        document.querySelectorAll('.mobile-actions-menu').forEach(m => {
+            const phId = m.id + '-ph';
+            const placeholder = document.getElementById(phId);
+            if (placeholder) {
+                placeholder.parentNode.insertBefore(m, placeholder);
+                placeholder.remove();
+            }
+            m.style.display = 'none';
+        });
+        const overlay = document.getElementById('mobile-menu-overlay');
+        if (overlay) overlay.style.display = 'none';
+    });
 </script>
 @endsection

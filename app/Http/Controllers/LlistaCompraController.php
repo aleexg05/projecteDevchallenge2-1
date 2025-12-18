@@ -80,8 +80,7 @@ class LlistaCompraController extends Controller
         // Crear etiquetes per defecte
         $etiquetasDefecte = [
             'Urgent',
-            'Opcional',
-            'Important',
+            'Per revisar',
             'Per comprar aviat',
         ];
 
@@ -263,6 +262,6 @@ class LlistaCompraController extends Controller
         // Eliminar l'usuari de la llista compartida
         $llista->usuarisCompartits()->detach(Auth::id());
 
-        return redirect()->route('llistes.index')->with('success', 'Has sortit de la llista compartida');
+        return redirect()->route('llistes.index');
     }
 }

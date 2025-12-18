@@ -15,10 +15,9 @@ class EtiquetaSeeder extends Seeder
     {
         $etiquetas = [
             'Urgent',
-            'Opcional',
-            'Important',
+            'Per revisar',
             'Per comprar aviat',
-            'Ja en tinc',
+            
         ];
 
         foreach ($etiquetas as $nom) {

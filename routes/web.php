@@ -69,6 +69,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/etiquetas/create', [EtiquetaController::class, 'create'])->name('etiquetas.create');
     Route::post('/etiquetas', [EtiquetaController::class, 'store'])->name('etiquetas.store');
     Route::delete('/etiquetas/{id_etiqueta}', [EtiquetaController::class, 'destroy'])->name('etiquetas.destroy');
+    Route::get('/etiquetas/{id_etiqueta}/editar', [EtiquetaController::class, 'editar'])->name('etiquetas.editar');
+    Route::put('/etiquetas/{id_etiqueta}', [EtiquetaController::class, 'actualitzar'])->name('etiquetas.actualitzar');
 
     // Categories dins d’una llista
     Route::get('/llistes/{id}/categories/create', [CategoriaController::class, 'create'])->name('categories.create');

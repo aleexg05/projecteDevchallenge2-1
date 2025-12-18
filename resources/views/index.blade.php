@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="container py-4">
-    <h1 class="mb-5 text-center text-primary display-5">🛒 Categories i productes</h1>
+    <h1 class="mb-5 text-center text-primary display-5"><span class="icon-basket" aria-hidden="true">@include('components.icon-basket')</span> Categories i productes</h1>
 
     <!-- Secció de llistes de compra -->
     @auth

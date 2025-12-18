@@ -6,34 +6,110 @@
 <style>
     /* Títols */
     h1 {
-        color: #ffffff;
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        color: var(--text-color);
         margin-bottom: 0;
+        font-size: 42px; /* més gran */
+        font-weight: 400; /* no tant bold */
     }
+
+    .back-arrow {
+        color: var(--grad-primary-1);
+        text-decoration: none;
+        font-size: 28px;
+        font-weight: 300;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 12px;
+    }
+
+    .back-arrow:hover {
+        color: #60a5fa;
+        transform: translateX(-4px);
+    }
+
+    .header-menu {
+        position: absolute; /* fixat respecte al header-actions */
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        display: inline-block;
+        z-index: 5000;
+    }
+
+    .header-menu-btn {
+        background: none;
+        border: none;
+        color: var(--icon-color);
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        cursor: pointer;
+    }
+
+    .header-menu-btn:hover {
+        background: rgba(0,0,0,0.03);
+    }
+
+    .header-menu-list {
+        position: absolute;
+        right: 0;
+        top: 44px;
+        background: var(--menu-bg-dark);
+        border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 8px;
+        min-width: 180px;
+        z-index: 4000;
+        display: none;
+        box-shadow: 0 10px 24px rgba(0,0,0,0.45);
+        pointer-events: auto;
+    }
+
+    .header-menu-list a { display: block; padding: 12px 14px; color: var(--menu-text-on-dark); text-decoration: none; }
+    .header-menu-list a:hover { background: rgba(255,255,255,0.03); }
+
+    /* Badges for category and tag (same color + larger) */
+    .badge {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 14px;
+        color: var(--grad-primary-1);
+        margin-right: 8px;
+        background: var(--grad-primary-16);
+    }
+    .badge-category, .badge-tag { background: var(--grad-primary-16); color: var(--grad-primary-1); }
+
+    .product-meta { margin-top: 8px; }
+
 .alert {
     padding-left:20px;
 
 }
     /* Text general */
     body, p, label, span, div, strong {
-        color: #ffffff;
+        color: var(--text-color);
     }
 
     .text-muted {
        
-        color: rgba(255, 255, 255, 0.6) !important;
+        color: rgba(2, 2, 2, 0.6) !important;
     }
 
     /* Botons generals */
     .btn {
-        padding: 10px 18px;
         margin-top:20px;
         border-radius: 6px;
         font-size: 14px;
         text-decoration: none;
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        background-color: rgba(255, 255, 255, 0.1);
-        color: #fff;
+        border: 1px solid var(--muted-border);
+        background: var(--btn-bg-default);
+        color: var(--btn-text-default);
         transition: all 0.2s ease;
         display: inline-block;
     }
@@ -45,12 +121,12 @@
     }
 
     .btn-outline-primary {
-        border-color: #a78bfa;
-        color: #a78bfa;
-        background-color: rgba(167, 139, 250, 0.1);
+        border-color: var(--grad-primary-1);
+        color: var(--grad-primary-1);
+        background-color: var(--grad-primary-10);
     }
     .btn-outline-primary:hover {
-        background-color: #a78bfa;
+        background-color: var(--grad-primary-1);
         color: #1a0b2e;
     }
 
@@ -81,7 +157,7 @@
     }
     .btn-outline-danger:hover {
         background-color: #ef4444;
-        color: #fff;
+        color: var(--btn-text-primary);
     }
 
     /* Botons d'acció coherents (crear / tornar) */
@@ -90,8 +166,8 @@
         border-radius: 6px;
         font-size: 15px;
         text-decoration: none;
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        color: #fff;
+        border: 1px solid var(--muted-border);
+        color: var(--btn-text-primary);
         transition: all 0.2s ease;
         display: inline-block;
         margin-left: 12px;
@@ -104,14 +180,14 @@
 
     .btn-top-main {
         border: none;
-        background: linear-gradient(135deg, #a78bfa, #60a5fa);
+        background: linear-gradient(135deg, var(--grad-primary-1), var(--grad-primary-2));
         color: #1a0b2e;
         font-weight: 600;
     }
 
     .btn-top-main:hover {
         background: linear-gradient(135deg, #8b5cf6, #3b82f6);
-        color: #fff;
+        color: var(--btn-text-primary);
     }
 
     .btn-top-secondary {
@@ -132,13 +208,14 @@
     }
 
     .list-group-item {
-        border: 1px solid rgba(255, 255, 255, 0.2);
+        border: 1px solid var(--muted-border);
         border-radius: 8px;
         margin-bottom: 12px;
-        background: rgba(255, 255, 255, 0.05);
-        backdrop-filter: blur(10px);
+        background: var(--card-bg);
         padding: 16px;
+        padding-right: 72px; /* espai per al menu absolut */
         transition: all 0.3s ease;
+        position: relative; /* permetre que l'acció estigui posicionada a la dreta */
     }
 
     .list-group-item:hover {
@@ -148,16 +225,17 @@
 
     .header-actions {
         display: flex;
-        justify-content: space-between;
+        justify-content: flex-start;
         align-items: center;
         margin-bottom: 24px;
+        position: relative; /* permetre posicionament absolut del menu */
     }
 
     .alert {
         border-radius: 8px;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        backdrop-filter: blur(10px);
-        color: #fff;
+        border: 1px solid var(--muted-border);
+        background: rgba(0,0,0,0.02);
+        color: var(--text-color);
     }
 
     .alert-success {
@@ -174,17 +252,124 @@
         max-width: 1200px;
         margin: 0 auto;
     }
+
+    /* Botó flotant (FAB) */
+    .fab-add {
+        position: fixed;
+        bottom: 32px;
+        right: 32px;
+        width: auto;
+        padding: 14px 24px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--grad-primary-1), var(--grad-primary-2));
+        color: #0f0a1a;
+        font-weight: 700;
+        border: none;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+        text-decoration: none;
+        font-size: 16px;
+        cursor: pointer;
+        z-index: 2000;
+        transition: all 0.3s ease;
+    }
+
+    /* Smaller basket icon in the header title */
+    .header-actions h1 .icon-basket svg { width: 22px; height: 22px; margin-right: 10px; }
+    /* Smaller basket icon inside the FAB */
+    .fab-add .icon-basket svg { width: 18px; height: 18px; margin-right: 8px; vertical-align: middle; }
+
+    .fab-add:hover {
+        background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+        color: var(--btn-text-primary);
+        transform: translateY(-2px);
+    }
+
+    /* Menu desplegable per productes */
+    .menu-btn-categoria {
+        background: none;
+        border: none;
+        color: var(--icon-color);
+        font-size: 20px;
+        cursor: pointer;
+        padding: 4px 8px;
+        transition: all 0.2s ease;
+        position: relative; /* permetre z-index */
+        z-index: 10001; /* per sobre del nav fix */
+        pointer-events: auto;
+    }
+
+    .menu-btn-categoria:hover {
+        transform: scale(1.1);
+        color: var(--icon-color);
+        background: rgba(0,0,0,0.03);
+    }
+
+    .item-actions {
+        position: absolute; /* fixar el botó a la dreta de l'item */
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        align-items: center;
+        z-index: 10001; /* sobre el nav fixat */
+        pointer-events: auto;
+    }
+
+    @media (max-width: 768px) {
+        .list-group-item { padding-right: 56px; }
+        .item-actions { right: 8px; }
+    }
+
+    .categoria-menu {
+        position: fixed;
+        background: var(--menu-bg-dark);
+        border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 8px;
+        min-width: 150px;
+        z-index: 2147480000;
+        display: none;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        pointer-events: auto;
+    }
+
+    .categoria-menu-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 2147479000;
+        display: none;
+    }
+
+    .categoria-menu a,
+    .categoria-menu button {
+        display: block;
+        width: 100%;
+        padding: 10px 16px;
+        text-align: left;
+        border: none;
+        background: none;
+        color: var(--btn-text-primary);
+        text-decoration: none;
+        cursor: pointer;
+        font-size: 14px;
+        transition: all 0.2s ease;
+    }
+
+    .categoria-menu a:hover,
+    .categoria-menu button:hover {
+        background: rgba(255,255,255,0.03);
+    }
 </style>
 
 <div class="container py-4">
     <div class="header-actions">
-        <h1>📦 Gestionar productes — {{ $llista->nom }}</h1>
-        <div class="d-flex gap-2">
-            @if($potEditar)
-                <a href="{{ route('productes.create', $llista->id_llista_compra) }}" class="btn-top btn-top-main">➕ Afegir producte</a>
-            @endif
-            <a href="{{ route('llistes.editar', $llista->id_llista_compra) }}" class="btn-top btn-top-secondary">← Tornar a la llista</a>
-        </div>
+        <h1 class="page-title" style="margin-top: 0; display:flex; align-items:center; justify-content:flex-start;">
+            <a href="{{ route('llistes.editar', $llista->id_llista_compra) }}" class="back-arrow">‹</a>
+            <span class="icon-basket" aria-hidden="true">@include('components.icon-basket')</span> Productes
+        </h1>
+        <!-- Header menu removed as requested -->
     </div>
 
     @if(session('success'))
@@ -196,24 +381,27 @@
             @foreach($productes as $producte)
                 <li class="list-group-item d-flex justify-content-between align-items-center">
                     <div>
-                        <strong>{{ $producte->nom_producte }}</strong>
-                        <span class="text-muted">({{ $producte->categoria->nom_categoria ?? 'Sense categoria' }})</span>
-                        @if(!empty($producte->etiqueta_producte))
-                            <span class="text-muted ms-2">— {{ $producte->etiqueta_producte }}</span>
-                        @endif
+                        <strong style="font-size:20px; font-weight:600;">{{ $producte->nom_producte }}</strong>
+                        <div class="product-meta">
+                            @if(!empty($producte->categoria->nom_categoria))
+                                <span class="badge badge-category">{{ $producte->categoria->nom_categoria }}</span>
+                            @endif
+                            @if(!empty($producte->etiqueta_producte))
+                                <span class="badge badge-tag">{{ $producte->etiqueta_producte }}</span>
+                            @endif
+                        </div>
                     </div>
                     @if($potEditar)
-                        <div class="d-flex gap-2">
-                            <a href="{{ route('productes.edit', [$llista->id_llista_compra, $producte->id_producte]) }}" 
-       class="btn btn-sm btn-outline-warning">Editar</a>
-
-    <form action="{{ route('productes.destroy', [$llista->id_llista_compra, $producte->id_producte]) }}" 
-          method="POST" onsubmit="return confirm('Eliminar producte?');">
-        @csrf
-        @method('DELETE')
-        <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
-    </form>
-
+                        <div class="item-actions">
+                            <button class="menu-btn-categoria" onclick="toggleCategoriaMenu(event, 'menu-prod-{{ $producte->id_producte }}')">⋮</button>
+                            <div id="menu-prod-{{ $producte->id_producte }}" class="categoria-menu">
+                                <a href="{{ route('productes.edit', [$llista->id_llista_compra, $producte->id_producte]) }}">Editar</a>
+                                <form action="{{ route('productes.destroy', [$llista->id_llista_compra, $producte->id_producte]) }}" method="POST" onsubmit="return confirm('Segur que vols eliminar aquest producte?');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit">Eliminar</button>
+                                </form>
+                            </div>
                         </div>
                     @endif
                 </li>
@@ -224,5 +412,82 @@
                 No hi ha productes en aquesta llista.
             </div>
     @endif
+
+    @if($potEditar)
+        <a href="{{ route('productes.create', $llista->id_llista_compra) }}" class="fab-add"><span class="icon-basket" aria-hidden="true">@include('components.icon-basket')</span> Afegir producte</a>
+    @endif
+
 </div>
+
+<script>
+    function toggleCategoriaMenu(event, menuId) {
+        event.stopPropagation();
+        const menu = document.getElementById(menuId);
+        const overlay = document.getElementById('categoria-menu-overlay');
+        const isOpen = menu.style.display === 'block';
+        
+        document.querySelectorAll('.categoria-menu').forEach(m => {
+            if (m.style.display === 'block') {
+                const phId = m.id + '-ph';
+                const placeholder = document.getElementById(phId);
+                if (placeholder) {
+                    placeholder.parentNode.insertBefore(m, placeholder);
+                    placeholder.remove();
+                }
+            }
+            m.style.display = 'none';
+        });
+        if (overlay) overlay.style.display = 'none';
+        
+        if (!isOpen) {
+            const btn = event.currentTarget;
+            const rect = btn.getBoundingClientRect();
+            menu.style.display = 'block';
+            menu.style.zIndex = '2147480000';
+            menu.style.pointerEvents = 'auto';
+            
+            const placeholderId = menuId + '-ph';
+            let placeholder = document.getElementById(placeholderId);
+            if (!placeholder) {
+                placeholder = document.createElement('span');
+                placeholder.id = placeholderId;
+                menu.parentNode.insertBefore(placeholder, menu);
+            }
+            document.body.appendChild(menu);
+            
+            const menuWidth = menu.offsetWidth || 150;
+            const menuHeight = menu.offsetHeight || 100;
+            let left = rect.right - menuWidth;
+            if (left < 8) left = 8;
+            if (left + menuWidth > window.innerWidth - 8) {
+                left = window.innerWidth - menuWidth - 8;
+            }
+            let top = rect.bottom + 8;
+            if (top + menuHeight > window.innerHeight - 8) {
+                top = window.innerHeight - menuHeight - 8;
+            }
+            menu.style.left = `${left}px`;
+            menu.style.top = `${top}px`;
+            
+            overlay.style.display = 'block';
+            overlay.onclick = function() {
+                const phId = menuId + '-ph';
+                const placeholder = document.getElementById(phId);
+                if (placeholder) {
+                    placeholder.parentNode.insertBefore(menu, placeholder);
+                    placeholder.remove();
+                }
+                menu.style.display = 'none';
+                overlay.style.display = 'none';
+            };
+        }
+    }
+    
+    document.addEventListener('click', function() {
+        document.querySelectorAll('.categoria-menu').forEach(m => m.style.display = 'none');
+        const overlay = document.getElementById('categoria-menu-overlay');
+        if (overlay) overlay.style.display = 'none';
+    });
+</script>
+<div id="categoria-menu-overlay" class="categoria-menu-overlay"></div>
 @endsection

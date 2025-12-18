@@ -33,10 +33,10 @@
                 </a>
             </div>
 
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 overflow-hidden sm:rounded-lg" style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);">
+            <div class="w-full sm:max-w-md mt-6 px-6 py-4 overflow-hidden sm:rounded-lg" style="background: var(--card-bg); border: 1px solid var(--muted-border); box-shadow: 0 8px 32px 0 var(--muted-shadow);">
                 {{ $slot }}
             </div>
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 overflow-hidden sm:rounded-lg text-center" style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);">
+            <div class="w-full sm:max-w-md mt-6 px-6 py-4 overflow-hidden sm:rounded-lg text-center" style="background: var(--card-bg); border: 1px solid var(--muted-border); box-shadow: 0 8px 32px 0 var(--muted-shadow);">
    <a href="{{ url('/auth/google/redirect') }}" class="text-sm text-gray-600 underline">
     SSO amb Google
 </a>

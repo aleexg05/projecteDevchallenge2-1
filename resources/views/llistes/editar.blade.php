@@ -5,53 +5,50 @@
 @section('content')
 <style>
     .list-group-item {
-        border: 1px solid rgba(255, 255, 255, 0.2);
+        border: 1px solid var(--muted-border);
         border-radius: 8px;
         margin-bottom: 12px;
-        background: rgba(255, 255, 255, 0.05);
-        backdrop-filter: blur(10px);
+        background: var(--card-bg);
         padding: 16px;
         transition: all 0.3s ease;
         width: 100%;
         text-align: left;
         cursor: pointer;
-        color: #fff;
+        color: var(--text-color);
         font-size: 16px;
     }.text-empty {
-    color: #ffffff; /* 👈 blanc */
+    color: var(--text-color);
     opacity: 0.9;
     font-style: italic;
 }
 
 
     .list-group-item:hover {
-        background: rgba(255, 255, 255, 0.1);
-        box-shadow: 0 4px 12px rgba(167, 139, 250, 0.3);
+        background: var(--card-bg);
+        box-shadow: 0 4px 12px rgba(167, 139, 250, 0.08);
     }
 
     .list-group-item.ratllat {
         text-decoration: line-through;
         opacity: 0.6;
-        color: rgba(255, 255, 255, 0.5);
+        background: var(--card-bg);
     }
 
     .categoria-nom {
         font-weight: 600;
         font-size: 16px;
-        color: #a78bfa;
-        margin-top: 24px;
-        margin-bottom: 12px;
-        text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+        color: var(--grad-primary-1);
+        margin-top: 12px; /* reduced gap to title */
+        margin-bottom: 8px;
     }
 
     .btn {
-        padding: 10px 18px;
         border-radius: 6px;
         font-size: 14px;
         text-decoration: none;
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        background-color: rgba(255, 255, 255, 0.1);
-        color: #fff;
+        border: 1px solid var(--muted-border);
+        background-color: var(--btn-bg-default);
+        color: var(--btn-text-default);
         transition: all 0.2s ease;
         display: inline-block;
     }
@@ -63,12 +60,12 @@
     }
 
     .btn-outline-primary {
-        border-color: #a78bfa;
-        color: #a78bfa;
-        background-color: rgba(167, 139, 250, 0.1);
+        border-color: var(--grad-primary-1);
+        color: var(--grad-primary-1);
+        background-color: var(--grad-primary-10);
     }
     .btn-outline-primary:hover {
-        background-color: #a78bfa;
+        background-color: var(--grad-primary-1);
         color: #1a0b2e;
     }
 
@@ -82,15 +79,41 @@
         color: #0f3460;
     }
 
-    h1, h4 {
-        color: #ffffff;
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    h1, h3, h4 {
+        color: var(--text-color);
     }
 
-    h1 {
-        text-align: center;
-        margin-bottom: 30px;
-        font-weight: 600;
+    .title-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 12px; /* reduced spacing between header and content */
+    }
+
+    .title-row h1 {
+        margin: 0;
+        font-size: 32px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .back-arrow {
+        color: var(--grad-primary-1);
+        text-decoration: none;
+        font-size: 28px;
+        font-weight: 300;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .back-arrow:hover {
+        color: #60a5fa;
+        transform: translateX(-4px);
     }
 
     h4 {
@@ -113,28 +136,123 @@
     .button-group .btn {
         margin: 0; /* el gap ja gestiona l'espaiat */
     }
+
+    /* Menú de tres punts al header */
+    .header-menu {
+        position: relative;
+    }
+
+    .header-menu-btn {
+        background: none;
+        border: none;
+        color: var(--icon-color);
+        border-radius: 50%;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        transition: background 0.2s ease;
+    }
+
+    .header-menu-btn:hover {
+        background: rgba(0,0,0,0.03);
+    }
+
+    .header-menu-list {
+        position: absolute;
+        right: 0;
+        top: 46px;
+        background: var(--menu-bg-dark);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 10px;
+        padding: 8px 0;
+        min-width: 220px;
+        box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+        display: none;
+        z-index: 4000;
+        pointer-events: auto;
+    }
+
+    .header-menu-list a {
+        display: block;
+        padding: 10px 16px;
+        color: var(--menu-text-on-dark);
+        text-decoration: none;
+        font-size: 15px;
+    }
+
+    /* Icon styling inside header menu (productes -> basket) */
+    .header-menu-list a .icon-basket svg {
+        width: 20px;
+        height: 20px;
+        margin-right: 10px;
+        vertical-align: middle;
+    }
+
+    .header-menu-list a:hover {
+        background: rgba(255, 255, 255, 0.03);
+    }
+
+    /* Botó flotant per afegir producte */
+    .fab-add {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        padding: 14px 18px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--grad-primary-1), var(--grad-primary-2));
+        color: #0f0a1a;
+        font-weight: 700;
+        border: none;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+        z-index: 2000;
+    }
+
+    .fab-add:hover {
+        background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+        color: var(--btn-text-primary);
+    }
+
+    @media (max-width: 768px) {
+        h3 {
+            font-size: 20px;
+        }
+
+        .fab-add {
+            right: 16px;
+            bottom: 16px;
+            padding: 12px 16px;
+        }
+    }
 </style>
 
 <div class="container py-4">
-    <h1 class="mb-4">✏️ Editar llista: {{ $llista->nom }}</h1>
+    <div class="title-row">
+        <h1>
+            <a href="{{ route('llistes.index') }}" class="back-arrow">‹</a>
+            {{ $llista->nom }}
+        </h1>
+        <div class="header-menu">
+            <button class="header-menu-btn" aria-label="Més opcions" onclick="toggleHeaderMenu(event, 'header-menu')">⋮</button>
+            <div id="header-menu" class="header-menu-list">
+                <a href="{{ route('productes.index', $llista->id_llista_compra) }}"><span class="icon-basket" aria-hidden="true">@include('components.icon-basket')</span>{{ $potEditar ?'Gestionar productes' : 'Veure productes' }}</a>
+                <a href="{{ route('categories.index', $llista->id_llista_compra) }}">📋 {{ $potEditar ? 'Gestionar categories' : 'Veure categories' }}</a>
+                <a href="{{ route('llistes.etiquetas.index', ['id_llista' => $llista->id_llista_compra, 'return_to' => route('llistes.editar', $llista->id_llista_compra)]) }}">🏷️ {{ $potEditar ? 'Gestionar etiquetes' : 'Veure etiquetes' }}</a>
+                @if($potEditar)
+                <a href="{{ route('llistes.compartir.mostrar', $llista->id_llista_compra) }}">🤝 Compartir</a>
+                @endif
+            </div>
+        </div>
+    </div>
 
     <!-- Botons d'accions -->
     <div class="button-group justify-content-center mb-4">
-        @if($potEditar)
-            <a href="{{ route('llistes.editarNom', $llista->id_llista_compra) }}" class="btn btn-outline-primary">✏️ Canviar nom</a>
-            <a href="{{ route('categories.index', $llista->id_llista_compra) }}" class="btn btn-outline-secondary">🏷️ Gestionar categories</a>
-            <a href="{{ route('productes.index', $llista->id_llista_compra) }}" class="btn btn-outline-secondary">📦 Gestionar productes</a>
-        @else
-            <a href="{{ route('categories.index', $llista->id_llista_compra) }}" class="btn btn-outline-secondary">🏷️ Veure categories</a>
-            <a href="{{ route('productes.index', $llista->id_llista_compra) }}" class="btn btn-outline-secondary">📦 Veure productes</a>
-        @endif
-        <a href="{{ route('llistes.etiquetas.index', ['id_llista' => $llista->id_llista_compra, 'return_to' => route('llistes.editar', $llista->id_llista_compra)]) }}" class="btn btn-outline-secondary">
-            🏷️ {{ $potEditar ? 'Gestionar etiquetes' : 'Veure etiquetes' }}
-        </a>
     </div>
 
     <!-- Productes agrupats per categories -->
-    <h4 class="mt-4 mb-3">📦 Productes en aquesta llista per categories</h4>
+    <h3 class="mt-3 mb-3">📋 Categories</h3>
 
     @php
         $productesPerCategoria = $llista->productes->groupBy(function($producte) {
@@ -143,7 +261,7 @@
     @endphp
 
     @forelse($productesPerCategoria as $nomCategoria => $productes)
-        <div class="categoria-nom">🏷️ {{ $nomCategoria }}</div>
+        <div class="categoria-nom">📋 {{ $nomCategoria }}</div>
         @foreach($productes as $producte)
             <form action="{{ route('productes.toggle', [$llista->id_llista_compra, $producte->id_producte]) }}" method="POST">
                 @csrf
@@ -158,7 +276,7 @@
     @endforelse
 
     <!-- Productes agrupats per etiquetes -->
-    <h4 class="mt-5 mb-3">🏷️ Productes en aquesta llista per etiquetes</h4>
+    <h3 class="mt-5 mb-3">🏷️ Etiquetes</h3>
 
     @php
         $productesPerEtiqueta = $llista->productes->groupBy(function($producte) {
@@ -182,9 +300,26 @@
         <p class="text-empty">No hi ha productes amb etiquetes.</p>
     @endforelse
 
-    <!-- Botó tornar -->
-    <div class="text-end mt-4">
-        <a href="{{ route('llistes.index') }}" class="btn btn-outline-primary">← Tornar a les llistes</a>
-    </div>
+
+
+    @if($potEditar)
+        <a href="{{ route('productes.create', $llista->id_llista_compra) }}" class="fab-add"><span class="icon-basket" aria-hidden="true">@include('components.icon-basket')</span> Afegir producte</a>
+    @endif
 </div>
+<script>
+    // Menú de tres punts al header
+    function toggleHeaderMenu(event, menuId) {
+        event.stopPropagation();
+        const menu = document.getElementById(menuId);
+        const isOpen = menu.style.display === 'block';
+        document.querySelectorAll('.header-menu-list').forEach(m => m.style.display = 'none');
+        if (!isOpen) {
+            menu.style.display = 'block';
+        }
+    }
+
+    document.addEventListener('click', () => {
+        document.querySelectorAll('.header-menu-list').forEach(m => m.style.display = 'none');
+    });
+</script>
 @endsection

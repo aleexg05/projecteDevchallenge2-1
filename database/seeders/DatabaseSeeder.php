@@ -21,9 +21,7 @@ class DatabaseSeeder extends Seeder
         UserSeeder::class,
          LlistesCompraSeeder::class,
         CategoriesSeeder::class,
-       
-        ProducteSeeder::class,
-        SessionSeeder::class,
+               SessionSeeder::class,
         EtiquetaSeeder::class
         
     ]);

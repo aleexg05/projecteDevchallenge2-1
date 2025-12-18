@@ -2,18 +2,18 @@
     <style>
         /* Títols */
         h1, h2, h3, h4, h5 {
-            color: #ffffff !important;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            color: var(--text-color) !important;
+            text-shadow: none;
         }
 
         /* Text general */
         body, p, label, span, div {
-            color: #ffffff !important;
+            color: var(--text-color) !important;
         }
 
         /* Labels específics */
         label, .block.font-medium.text-sm {
-            color: #ffffff !important;
+            color: var(--text-color) !important;
             font-weight: 500;
             margin-bottom: 8px;
         }
@@ -24,33 +24,33 @@
         input[type="text"],
         input[type="checkbox"],
         .form-control, input, textarea, select {
-            background: rgba(255, 255, 255, 0.15) !important;
-            border: 1px solid rgba(255, 255, 255, 0.4) !important;
-            color: #ffffff !important;
-            backdrop-filter: blur(10px);
+            background: var(--select-bg) !important;
+            border: 1px solid var(--muted-border) !important;
+            color: var(--text-color) !important;
             padding: 10px 15px;
             border-radius: 6px;
             transition: all 0.2s ease;
+            box-sizing: border-box;
         }
 
         /* Placeholder */
         input::placeholder,
         textarea::placeholder {
-            color: rgba(255, 255, 255, 0.6) !important;
+            color: rgba(2,2,2,0.45) !important;
         }
 
         /* Focus */
         input:focus, textarea:focus, select:focus {
-            background: rgba(255, 255, 255, 0.25) !important;
-            border-color: #a78bfa !important;
-            color: #ffffff !important;
-            box-shadow: 0 0 0 0.2rem rgba(167, 139, 250, 0.35) !important;
+            background: var(--select-bg) !important;
+            border-color: var(--btn-bg-primary) !important;
+            color: var(--text-color) !important;
+            box-shadow: 0 0 0 0.08rem rgba(33,150,245,0.12) !important;
             outline: none !important;
         }
 
         /* Text dels spans */
         .text-sm, .text-gray-600 {
-            color: #ffffff !important;
+            color: var(--text-color) !important;
         }
 
         /* Botons */
@@ -59,27 +59,27 @@
             border-radius: 6px;
             font-size: 14px;
             text-decoration: none;
-            border: 1px solid rgba(255, 255, 255, 0.4) !important;
-            background-color: rgba(167, 139, 250, 0.3) !important;
-            color: #fff !important;
+            border: 1px solid var(--muted-border) !important;
+            background-color: var(--btn-bg-primary) !important;
+            color: var(--btn-text-primary) !important;
             transition: all 0.2s ease;
             display: inline-block;
         }
 
         button:hover, .btn:hover {
-            background-color: rgba(167, 139, 250, 0.5) !important;
+            background-color: rgba(33,150,245,0.95) !important;
             transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
         }
 
         /* Links */
         a {
-            color: #c4b5fd !important;
+            color: var(--btn-bg-primary) !important;
             text-decoration: none;
         }
 
         a:hover {
-            color: #e0d7ff !important;
+            color: rgba(33,150,245,0.95) !important;
             text-decoration: underline;
         }
     </style>

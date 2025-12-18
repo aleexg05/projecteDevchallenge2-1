@@ -5,38 +5,37 @@
 @section('content')
 <style>
     h1 {
-        color: #ffffff;
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        color: var(--text-color);
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
     }
 
     .table {
-        background: rgba(255, 255, 255, 0.05);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: var(--card-bg);
+        border: 1px solid var(--muted-border);
         border-radius: 8px;
         overflow: hidden;
     }
 
     .table thead {
-        background: rgba(255, 255, 255, 0.1);
+        background: rgba(0,0,0,0.02);
     }
 
     .table th,
     .table td {
-        color: #ffffff;
-        border-color: rgba(255, 255, 255, 0.2);
+        color: var(--text-color);
+        border-color: var(--muted-border);
         padding: 12px;
     }
 
     .table-bordered {
-        border: 1px solid rgba(255, 255, 255, 0.2);
+        border: 1px solid var(--muted-border);
     }
 
     .alert {
         border-radius: 8px;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        backdrop-filter: blur(10px);
-        color: #fff;
+        border: 1px solid var(--muted-border);
+        color: var(--text-color);
+        background: rgba(0,0,0,0.03);
     }
 
     .alert-success {
@@ -62,7 +61,7 @@
 
     .btn-danger:hover {
         background-color: #ef4444;
-        color: #fff;
+        color: var(--btn-text-primary);
     }
 
     .container {
