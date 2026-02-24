@@ -65,24 +65,32 @@ body, p, label, span, div {
 
 .btn-success {
     border-color: #22c55e;
-    color: #22c55e;
-    background-color: rgba(34, 197, 94, 0.1);
+    color: #fff !important;
+    background-color: #22c55e;
 }
 
 .btn-success:hover {
-    background-color: #22c55e;
-    color: var(--btn-text-primary);
+    background-color: #16a34a;
+    color: #fff !important;
+}
+
+.btn-success .btn-icon {
+    color: #fff !important;
+}
+
+.btn-success, .btn-success span, .btn-success div {
+    color: #fff !important;
 }
 
 .btn-secondary {
-    border-color: #60a5fa;
-    color: #60a5fa;
-    background-color: rgba(96, 165, 250, 0.1);
+    border-color: var(--muted-border);
+    color: var(--danger) !important;
+    background-color: var(--bg-page) !important;
 }
 
 .btn-secondary:hover {
-    background-color: #60a5fa;
-    color: #0f3460;
+    background-color: rgba(239, 68, 68, 0.1) !important;
+    color: var(--danger) !important;
 }
 
 .container {
@@ -96,6 +104,50 @@ h1 {
     margin-bottom: 36px;
     font-weight: 700;
 }
+
+/* Desktop styles for create button */
+@media (min-width: 769px) {
+    .btn-success,
+    .btn-success span,
+    .btn-success div,
+    .btn-success .btn-icon,
+    .text-center .btn-success {
+        color: #fff !important;
+        background-color: #22c55e !important;
+    }
+    
+    .btn-secondary {
+        background-color: var(--bg-page) !important;
+        color: var(--danger) !important;
+    }
+    
+    .container {
+        max-width: 700px !important;
+        padding: 48px !important;
+        margin-top: 80px !important;
+        margin-bottom: 80px !important;
+    }
+    
+    h1 {
+        font-size: 36px;
+        margin-bottom: 48px;
+    }
+    
+    .form-label {
+        font-size: 18px !important;
+    }
+    
+    .form-control {
+        font-size: 16px;
+        padding: 14px 18px !important;
+    }
+    
+    .btn {
+        font-size: 16px;
+        padding: 12px 24px !important;
+    }
+}
+
 /* Mobile responsive tweaks for the create form
    - Stack buttons vertically on mobile
    - Remove left '+' icon on mobile for the create button
@@ -133,8 +185,8 @@ h1 {
         border: 1px solid var(--muted-border) !important;
     }
 }</style>
-<div class="container py-4">
-    <h1 class="mb-4">Nova llista de compra</h1>
+<div class="container" style="background: #fff; border-radius: 12px; padding: 32px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-top: 60px; margin-bottom: 60px;">
+    <h1 class="mb-4">Nova llista de la compra</h1>
 
     <form action="{{ route('llistes.store') }}" method="POST">
         @csrf
@@ -147,8 +199,8 @@ h1 {
             .form-label { font-size: 16px; margin-bottom: 14px; }
             .mb-3 .form-control { margin-top: 6px; }
         </style>
-        <div class="text-center mt-4">
-            <button type="submit" class="btn btn-success"><span class="btn-icon" aria-hidden="true"></span> Crear llista</button>
+        <div class="text-center mt-4" style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+            <button type="submit" class="btn btn-success"><span class="btn-icon" aria-hidden="true">+</span> Crear llista</button>
             <a href="{{ route('llistes.index') }}" class="btn btn-secondary">Cancel·lar</a>
         </div>
     </form>

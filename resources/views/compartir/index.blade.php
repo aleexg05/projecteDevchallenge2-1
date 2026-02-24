@@ -28,14 +28,14 @@
     }
 
     .btn-danger {
-        border-color: #ef4444;
+        border: 1px solid var(--muted-border);
         color: #ef4444;
-        background-color: rgba(239, 68, 68, 0.08);
+        background-color: var(--bg-page);
     }
 
     .btn-danger:hover {
-        background-color: #ef4444;
-        color: var(--btn-text-primary);
+        background-color: rgba(15,23,36,0.03);
+        color: #ef4444;
     }
 
     .btn-secondary {
@@ -58,7 +58,6 @@
         box-shadow: 0 6px 18px var(--muted-shadow);
     }
 
-    /* Text padding inside cards: small horizontal padding to avoid text feeling glued */
     .card p,
     .card .form-label,
     .card .form-text,
@@ -70,7 +69,6 @@
         padding-right: 8px;
     }
 
-    /* Make selects and buttons inside cards have comfortable horizontal padding */
     .card .form-select,
     .card button,
     .card .btn {
@@ -80,16 +78,12 @@
         box-sizing: border-box;
     }
 
-    /* Add lateral margins to selects so they are not glued to the card edges */
     .card .form-select { margin-left: 8px; margin-right: 8px; width: calc(100% - 16px); }
 
-    /* Add lateral margin to the share button (desktop) */
     .card form .btn { margin-left: 8px; margin-right: 8px; }
 
-    /* Add separation between consecutive cards */
     .card + .card { margin-top: 16px; }
 
-    /* Make the back arrow touch-friendly and visually separated */
     .page-title .back-arrow {
         padding: 8px 10px;
         border-radius: 8px;
@@ -126,7 +120,6 @@
         margin-bottom: 20px;
     }
 
-    /* Page title with back arrow */
     .page-title {
         font-size: 28px;
         font-weight: 700;
@@ -152,8 +145,18 @@
         transition: all 0.18s ease;
         display: inline-flex;
         align-items: center;
+        padding: 8px;
+        margin: -8px;
     }
     .back-arrow:hover { color: var(--btn-text-primary); transform: translateX(-4px); }
+
+    @media (min-width: 769px) {
+        .back-arrow {
+            font-size: 36px;
+            padding: 12px;
+            margin: -12px;
+        }
+    }
 
     .form-group {
         margin-bottom: 20px;
@@ -222,7 +225,6 @@
         gap: 12px;
     }
 
-    /* Add right margin to select and buttons inside user-card for visual balance */
     .user-card .d-flex {
         gap: 12px;
         align-items: center;
@@ -234,20 +236,16 @@
         margin-right: 8px;
     }
 
-    /* Més espai superior pel botó d'eliminar accés */
     .btn-delete-access {
         margin-top: 12px;
-        margin-right: 8px; /* separació respecte a altres controls / marges */
+        margin-right: 8px; 
     }
 
-    /* Responsive: ajustar cards, usuari i formularis en pantalles petites (més espai i tactil) */
     @media (max-width: 768px) {
-        /* Use margins on card elements to create lateral whitespace instead of container padding */
         .container { padding-top: 24px; padding-bottom: 24px; }
         .card { padding: 24px; margin: 0 18px 18px 18px; border-radius: 12px; max-width: 720px; }
         .card h3 { font-size: 18px; margin-bottom: 12px; }
 
-        /* Slightly larger text padding on tablet/mobile */
         .card p,
         .card .form-label,
         .card .form-text,
@@ -259,7 +257,6 @@
             padding-right: 12px;
         }
 
-        /* Apilar la targeta d'usuari */
         .user-card {
             flex-direction: column;
             align-items: stretch;
@@ -267,7 +264,6 @@
             padding: 14px;
         }
 
-        /* Fer que el wrapper d'accions s'apili i ocupi tot l'amplada */
         .user-card .d-flex {
             flex-direction: column;
             gap: 10px;
@@ -277,35 +273,27 @@
 
         .user-card .d-flex form { width: 100%; }
 
-        /* El select per canviar rol passa a ocupar tota l'amplada (amb marges laterals compensats) */
         .user-card .d-flex .form-select { width: calc(100% - 16px); display: block; margin-left: 8px; margin-right: 8px; margin-bottom: 8px; box-sizing: border-box; }
 
-        /* Botons full width en mòbil (amb marges laterals compensats) */
         .user-card .d-flex .btn { width: calc(100% - 16px); margin-left: 8px; margin-right: 8px; box-sizing: border-box; }
         .card form .btn { margin-left: 12px; margin-right: 12px; width: calc(100% - 24px); }
 
-        /* Inputs i selects més fàcils de tocar */
         input.form-control, textarea, .form-select { min-height: 44px; padding: 12px; box-sizing: border-box; }
 
-        /* Ensure cards and small panels use white containers */
         .card, .user-card { background: var(--card-bg); border: 1px solid var(--muted-border); }
 
-        /* Estils per alerts: més separació */
         .alert { margin-top: 12px; margin-bottom: 12px; }
 
-        /* Mantenir text compacte però llegible */
         h1 { font-size: 20px; }
         p, .form-label { font-size: 14px; }
     }
 
     @media (max-width: 480px) {
-        /* Use margins on cards for side spacing on small phones */
         .container { padding-top: 20px; padding-bottom: 20px; }
         .card { padding: 20px; margin: 0 14px; }
         h1 { font-size: 18px; }
         .card h3 { font-size: 16px; }
 
-        /* Extra padding on very small screens for readability */
         .card p,
         .card .form-label,
         .card .form-text,
@@ -317,18 +305,14 @@
             padding-right: 14px;
         }
 
-        /* Assegurar que els elements no toquin les vores */
         .container, .card { -webkit-padding-start: 0; -webkit-padding-end: 0; }
 
-        /* Espais extra entre elements */
         .user-card { gap: 12px; padding: 12px; }
         .user-card .d-flex .form-select, .user-card .d-flex .btn { font-size: 15px; }
 
-        /* Page-specific: force readable black text inside the compartir page, but DO NOT affect button text */
         .page-share h1, .page-share h3, .page-share h4, .page-share p, .page-share label, .page-share .form-label, .page-share .user-card .user-info h4, .page-share .user-card .user-info p, .page-share .card {
             color: #000 !important;
         }
-        /* Also ensure form input/select text is black */
         .page-share input, .page-share select, .page-share textarea, .page-share option, .page-share .form-control, .page-share .form-select { color: #000 !important; }
     }
 </style>
@@ -339,7 +323,7 @@
         Compartir llista
     </h1>
 
-    <!-- Missatges -->
+  
     @if (session('success'))
     <div class="alert alert-success">{{ session('success') }}</div>
     @endif
@@ -348,7 +332,7 @@
     <div class="alert alert-danger">{{ session('error') }}</div>
     @endif
 
-    <!-- Formulari per compartir amb nous usuaris -->
+    <!-- Creem un form per compartir amb nous usuaris -->
     <div class="card">
         <h3>Compartir amb un usuari</h3>
 
@@ -380,7 +364,7 @@
         @endif
     </div>
 
-    <!-- Llista d'usuaris amb qui ja s'ha compartit -->
+    <!-- Aquí mostrem els usuaris amb qui ja s'ha compartit -->
     <div class="card">
         <h3>Usuaris amb accés ({{ $usuarisCompartits->count() }})</h3>
 
@@ -425,6 +409,5 @@
         @endif
     </div>
 
-    <!-- Back button removed; restored as back arrow next to title -->
 </div>
 @endsection

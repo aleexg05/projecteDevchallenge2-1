@@ -15,13 +15,13 @@ class CreateUsuarisLlistesCompraTable extends Migration
             $table->foreign('id_llista_compra')
                   ->references('id_llista_compra')
                   ->on('llistes_compra')
-                  ->onDelete('cascade'); // 👉 quan s’esborri la llista, s’esborra també la relació
+                  ->onDelete('cascade'); // 
 
             // Clau forana cap a users
             $table->foreign('user_id')
                   ->references('id')
                   ->on('users')
-                  ->onDelete('cascade'); // 👉 quan s’esborri l’usuari, s’esborra també la relació
+                  ->onDelete('cascade'); 
         });
     }
 

@@ -22,11 +22,21 @@
         align-items: center;
         justify-content: center;
         margin-right: 12px;
+        padding: 8px;
+        margin-left: -8px;
     }
 
     .back-arrow:hover {
         color: #60a5fa;
         transform: translateX(-4px);
+    }
+
+    @media (min-width: 769px) {
+        .back-arrow {
+            font-size: 36px;
+            padding: 12px;
+            margin-left: -12px;
+        }
     }
 
     .header-menu {
@@ -357,6 +367,66 @@
     @media (max-width: 768px) {
         .list-group-item { padding-right: 56px; }
         .item-actions { right: 8px; }
+
+        /* Mòbil: amagar botons inline */
+        .inline-actions {
+            display: none !important;
+        }
+    }
+
+    /* Desktop: mostrar botons inline i amagar menú 3 punts */
+    @media (min-width: 769px) {
+        .menu-btn-categoria {
+            display: none !important;
+        }
+
+        .item-actions {
+            position: static;
+            transform: none;
+            display: flex;
+            gap: 10px;
+            margin-left: auto;
+        }
+
+        .list-group-item {
+            padding-right: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .inline-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .inline-actions .btn {
+            margin: 0;
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        /* Editar -> verd */
+        .inline-actions .btn-edit {
+            background: #22c55e !important;
+            color: #ffffff !important;
+            border: none !important;
+        }
+        .inline-actions .btn-edit:hover {
+            background: #16a34a !important;
+        }
+
+        /* Eliminar -> fons pàgina i text vermell */
+        .inline-actions .btn-delete {
+            background: var(--bg-page) !important;
+            color: #ef4444 !important;
+            border: 1px solid var(--muted-border) !important;
+        }
+        .inline-actions .btn-delete:hover {
+            background: rgba(15,23,36,0.03) !important;
+            color: #ef4444 !important;
+        }
     }
 
     .categoria-menu {
@@ -437,6 +507,7 @@
                     </div>
                     @if($potEditar)
                         <div class="item-actions">
+                            <!-- Menú 3 punts per mòbil -->
                             <button class="menu-btn-categoria" onclick="toggleCategoriaMenu(event, 'menu-prod-{{ $producte->id_producte }}')">⋮</button>
                             <div id="menu-prod-{{ $producte->id_producte }}" class="categoria-menu">
                                 <a href="{{ route('productes.edit', [$llista->id_llista_compra, $producte->id_producte]) }}">Editar</a>
@@ -444,6 +515,16 @@
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                                </form>
+                            </div>
+
+                            <!-- Botons inline per desktop -->
+                            <div class="inline-actions">
+                                <a href="{{ route('productes.edit', [$llista->id_llista_compra, $producte->id_producte]) }}" class="btn btn-edit">Editar</a>
+                                <form action="{{ route('productes.destroy', [$llista->id_llista_compra, $producte->id_producte]) }}" method="POST" onsubmit="return confirm('Segur que vols eliminar aquest producte?');" style="margin: 0;">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-delete">Eliminar</button>
                                 </form>
                             </div>
                         </div>

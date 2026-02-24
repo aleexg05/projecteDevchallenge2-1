@@ -12,12 +12,11 @@ use Illuminate\Support\Facades\DB;
 
 class LlistaCompraController extends Controller
 {
-    // Mètode helper per verificar si l'usuari pot editar la llista
+    // Mètode  per verificar si l'usuari pot editar la llista
     private function potEditar($llista)
     {
         $usuari = Auth::user();
         
-        // El propietari sempre pot editar
         if ($llista->user_id === $usuari->id) {
             return true;
         }
@@ -32,8 +31,10 @@ class LlistaCompraController extends Controller
     {
         /** @var \App\Models\User $usuari */
         $usuari = Auth::user();
-        $llistes = $usuari->llistesCreades()->get();
-        $llistesCompartides = $usuari->llistesCompartides()->with('creador')->get();
+
+        // Eager load counts to avoid N+1 when counting products in views
+        $llistes = $usuari->llistesCreades()->withCount('productes')->get();
+        $llistesCompartides = $usuari->llistesCompartides()->with('creador')->withCount('productes')->get();
 
         return view('llistes.index', compact('llistes', 'llistesCompartides'));
     }
@@ -54,7 +55,7 @@ class LlistaCompraController extends Controller
             'user_id' => auth()->id(),
         ]);
 
-        // Crear categories per defecte
+        // Creem categories per defecte
         $categoriesDefecte = [
             'Fruites i verdures',
             'Carn i peix',
@@ -77,7 +78,7 @@ class LlistaCompraController extends Controller
             ]);
         }
 
-        // Crear etiquetes per defecte
+        // Creem etiquetes per defecte
         $etiquetasDefecte = [
             'Urgent',
             'Per revisar',
@@ -98,7 +99,7 @@ class LlistaCompraController extends Controller
     {
         $llista = LlistaCompra::with('productes.categoria')->findOrFail($id);
 
-        // Verificar que l'usuari té accés (creador o compartit)
+        // Verifiquem que l'usuari té accés (creador o compartit)
         $usuari = Auth::user();
         if ($llista->user_id !== $usuari->id && !$usuari->llistesCompartides->contains($llista)) {
             abort(403, 'No tens permís per accedir a aquesta llista');
@@ -116,7 +117,7 @@ class LlistaCompraController extends Controller
         }
         session()->put("llista_{$id}_estats", $estats);
 
-        // Verificar si pot editar
+        // Verifiquem si pot editar
         $potEditar = $this->potEditar($llista);
 
         return view('llistes.editar', compact('llista', 'categories', 'estats', 'potEditar'));
@@ -137,7 +138,7 @@ class LlistaCompraController extends Controller
 
         $llista = LlistaCompra::findOrFail($id);
 
-        // Verificar permisos
+        // Verifiquem si té permisos
         if (!$this->potEditar($llista)) {
             abort(403, 'No tens permisos per actualitzar aquesta llista');
         }
@@ -152,7 +153,7 @@ class LlistaCompraController extends Controller
     {
         $llista = LlistaCompra::findOrFail($id);
 
-        // Verificar permisos
+        // Verifiquem si té permisos
         if (!$this->potEditar($llista)) {
             abort(403, 'No tens permisos per eliminar aquesta llista');
         }
@@ -181,7 +182,7 @@ class LlistaCompraController extends Controller
         return view('llistes.editarNom', compact('llista'));
     }
 
-    // --- MÈTODES PER GESTIONAR COMPARTICIÓ ---
+    // --- MÈTODES PER GESTIONAR EL MÈTODE COMPARTIR ---
 
     public function mostrarCompartir($id)
     {
@@ -208,17 +209,17 @@ class LlistaCompraController extends Controller
             ->where('user_id', Auth::id())
             ->firstOrFail();
 
-        // Verificar que no sigui el creador
+        // Verifiquem que no sigui el creador
         if ($request->user_id == Auth::id()) {
             return back()->with('error', 'No pots compartir la llista amb tu mateix');
         }
 
-        // Verificar que no estigui ja compartit
+        // Verifiquem que no estigui ja compartit
         if ($llista->usuarisCompartits()->where('user_id', $request->user_id)->exists()) {
             return back()->with('error', 'La llista ja està compartida amb aquest usuari');
         }
 
-        // Compartir la llista amb el rol especificat
+        // Compartim la llista amb el rol especificat
         $llista->usuarisCompartits()->attach($request->user_id, ['rol' => $request->rol]);
 
         return back()->with('success', 'Llista compartida correctament');
@@ -254,7 +255,7 @@ class LlistaCompraController extends Controller
     {
         $llista = LlistaCompra::findOrFail($id);
 
-        // Verificar que l'usuari tingui accés a aquesta llista compartida
+        // Verifiquem que l'usuari tingui accés a aquesta llista compartida
         if (!Auth::user()->llistesCompartides->contains($llista)) {
             abort(403, 'No tens accés a aquesta llista');
         }

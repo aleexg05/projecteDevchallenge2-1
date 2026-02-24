@@ -1,24 +1,24 @@
 <x-guest-layout>
     <style>
-        /* Títols */
+        
         h1, h2, h3, h4, h5 {
             color: var(--text-color) !important;
             text-shadow: none;
         }
 
-        /* Text general */
+        
         body, p, label, span, div {
             color: var(--text-color) !important;
         }
 
-        /* Labels específics */
+        
         label, .block.font-medium.text-sm {
             color: var(--text-color) !important;
             font-weight: 500;
             margin-bottom: 8px;
         }
 
-        /* Inputs - estils més específics */
+        
         input[type="email"],
         input[type="password"],
         input[type="text"],
@@ -33,13 +33,13 @@
             box-sizing: border-box;
         }
 
-        /* Placeholder */
+        
         input::placeholder,
         textarea::placeholder {
             color: rgba(2,2,2,0.45) !important;
         }
 
-        /* Focus */
+        
         input:focus, textarea:focus, select:focus {
             background: var(--select-bg) !important;
             border-color: var(--btn-bg-primary) !important;
@@ -48,18 +48,18 @@
             outline: none !important;
         }
 
-        /* Checkbox */
+        
         input[type="checkbox"] {
             background: var(--select-bg) !important;
             border-color: var(--muted-border) !important;
         }
 
-        /* Text dels spans */
+        
         .text-sm, .text-muted {
             color: var(--text-color) !important;
         }
 
-        /* Botons */
+        
         button, .btn {
             padding: 10px 18px;
             border-radius: 6px;
@@ -78,7 +78,7 @@
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
         }
 
-        /* Links */
+        
         a {
             color: var(--btn-bg-primary) !important;
             text-decoration: none;
@@ -90,20 +90,20 @@
         }
     </style>
     
-    <!-- Session Status -->
+    
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
     <form method="POST" action="{{ route('login') }}">
         @csrf
 
-        <!-- Email Address -->
+        
         <div>
             <x-input-label for="email" :value="('Email')" />
             <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
-        <!-- Password -->
+        
         <div class="mt-4">
             <x-input-label for="password" :value="('Password')" />
 
@@ -115,7 +115,7 @@
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
-        <!-- Remember Me -->
+        
         <div class="block mt-4">
             <label for="remember_me" class="inline-flex items-center">
                 <input id="remember_me" type="checkbox" class="rounded border-muted text-primary shadow-sm focus:ring-primary" name="remember">
@@ -136,7 +136,7 @@
         </div>
     </form>
 
-    <!-- Register Link -->
+    
     <div class="flex items-center justify-center mt-4">
         @if (Route::has('register'))
         <a href="{{ route('register') }}">

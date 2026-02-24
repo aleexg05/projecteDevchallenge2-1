@@ -1,29 +1,25 @@
 <x-guest-layout>
     <style>
-        /* Títols */
         h1, h2, h3, h4, h5 {
             color: var(--text-color) !important;
             text-shadow: none;
         }
 
-        /* Text general */
-        body, p, label, span, div {
+    body, p, label, span, div {
             color: var(--text-color) !important;
         }
 
-        /* Labels específics */
         label, .block.font-medium.text-sm {
             color: var(--text-color) !important;
             font-weight: 500;
             margin-bottom: 8px;
         }
 
-        /* Inputs - estils més específics */
-        input[type="email"],
-        input[type="password"],
-        input[type="text"],
-        input[type="checkbox"],
-        .form-control, input, textarea, select {
+    input[type="email"],
+    input[type="password"],
+    input[type="text"],
+    input[type="checkbox"],
+    .form-control, input, textarea, select {
             background: var(--select-bg) !important;
             border: 1px solid var(--muted-border) !important;
             color: var(--text-color) !important;
@@ -33,14 +29,12 @@
             box-sizing: border-box;
         }
 
-        /* Placeholder */
-        input::placeholder,
-        textarea::placeholder {
+    input::placeholder,
+    textarea::placeholder {
             color: rgba(2,2,2,0.45) !important;
         }
 
-        /* Focus */
-        input:focus, textarea:focus, select:focus {
+    input:focus, textarea:focus, select:focus {
             background: var(--select-bg) !important;
             border-color: var(--btn-bg-primary) !important;
             color: var(--text-color) !important;
@@ -48,12 +42,11 @@
             outline: none !important;
         }
 
-        /* Text dels spans */
         .text-sm, .text-muted {
             color: var(--text-color) !important;
         }
 
-        /* Botons */
+   
         button, .btn {
             padding: 10px 18px;
             border-radius: 6px;
@@ -72,7 +65,7 @@
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
         }
 
-        /* Links */
+   
         a {
             color: #c4b5fd !important;
             text-decoration: none;

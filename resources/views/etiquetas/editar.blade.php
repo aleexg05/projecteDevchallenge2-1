@@ -12,12 +12,12 @@
     }
     .form-control, input, textarea, select {
         background: var(--select-bg);
-        border: 1px solid var(--muted-border);
+        border: 1px solid rgba(2,2,2,0.08);
         color: var(--text-color);
-        padding: 16px 18px;
+        padding: 14px 16px;
         border-radius: 10px;
         transition: all 0.2s ease;
-        font-size: 18px;
+        font-size: 16px;
         width: 100%;
         box-sizing: border-box;
     }
@@ -28,15 +28,20 @@
         background: var(--select-bg);
         border-color: var(--btn-bg-primary);
         color: var(--text-color);
-        box-shadow: 0 0 0 0.08rem rgba(33,150,245,0.12);
+        box-shadow: 0 8px 30px rgba(33,150,245,0.12);
         outline: none;
     }
     .form-label {
         color: var(--text-color);
         font-weight: 600;
-        margin-bottom: 14px;
-        font-size: 18px;
+        margin-bottom: 10px;
+        font-size: 16px;
         display: block;
+        text-align: left;
+    }
+
+    .mb-3 {
+        margin-bottom: 24px;
     }
     .btn {
         border-radius: 10px;
@@ -95,6 +100,41 @@
         justify-content: center;
         gap: 12px;
     }
+    .btn-save {
+        border: none;
+        background: #3b82f6;
+        color: #ffffff;
+        font-weight: 600;
+        padding: 12px 24px;
+    }
+    .btn-save:hover {
+        background: #2563eb;
+        color: #ffffff;
+    }
+    .btn-cancel {
+        border: 1px solid var(--muted-border);
+        background: var(--bg-page);
+        color: #ef4444;
+        padding: 12px 24px;
+    }
+    .btn-cancel:hover {
+        background: rgba(15,23,36,0.03);
+        color: #ef4444;
+    }
+
+    .buttons-container {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 16px;
+        margin-top: 24px;
+    }
+
+    .buttons-container .btn {
+        margin: 0;
+    }
+
     @media (max-width: 768px) {
         .page-title {
             font-size: 34px;
@@ -106,7 +146,7 @@
         .btn {
             width: 100%;
             margin-right: 0;
-            margin-bottom: 12px;
+            margin-bottom: 0;
             font-size: 17px;
             border-radius: 12px;
         }
@@ -119,9 +159,14 @@
             margin-bottom: 12px;
         }
         .buttons-container {
-            display: flex;
             flex-direction: column;
             gap: 12px;
+            align-items: center;
+        }
+        .buttons-container .btn {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
         }
         .container {
             padding-top: 100px;
@@ -157,7 +202,7 @@
                 <input type="text" name="etiqueta_producte" id="etiqueta_producte" class="form-control"
                        value="{{ old('etiqueta_producte', $etiqueta->etiqueta_producte) }}" required>
             </div>
-            <div class="text-center mt-4 buttons-container">
+            <div class="buttons-container">
                 <button type="submit" class="btn btn-save">Desar canvis</button>
                 <a href="{{ !empty($etiqueta->id_llista_compra) ? route('llistes.etiquetas.index', $etiqueta->id_llista_compra) : route('etiquetas.index') }}" class="btn btn-cancel">Cancel·lar</a>
             </div>

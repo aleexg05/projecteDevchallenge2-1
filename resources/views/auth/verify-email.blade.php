@@ -1,29 +1,24 @@
 <x-guest-layout>
     <style>
-        /* Títols */
         h1, h2, h3, h4, h5 {
             color: var(--text-color) !important;
             text-shadow: none;
         }
 
-        /* Text general */
         body, p, label, span, div {
             color: var(--text-color) !important;
         }
 
-        /* Labels específics */
         label, .block.font-medium.text-sm {
             color: var(--text-color) !important;
             font-weight: 500;
             margin-bottom: 8px;
         }
 
-        /* Text dels spans */
         .text-sm, .text-muted, .text-green-600 {
             color: var(--text-color) !important;
         }
 
-        /* Botons */
         button, .btn {
             padding: 10px 18px;
             border-radius: 6px;
@@ -42,7 +37,6 @@
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
         }
 
-        /* Links */
         a {
             color: var(--btn-bg-primary) !important;
             text-decoration: none;

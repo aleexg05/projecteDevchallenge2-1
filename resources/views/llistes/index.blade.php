@@ -4,7 +4,6 @@
 
 @section('content')
 <style>
-    /* Botons principals centrats i separats */
     .button-group {
         display: flex;
         justify-content: center;
@@ -12,24 +11,21 @@
         margin-bottom: 40px;
     }
 
-    /* Header actions: title + create button */
     .header-actions {
         display: flex;
-        justify-content: space-between;
-        align-items: center;
+        flex-direction: column;
+        align-items: flex-start;
         margin-bottom: 24px;
     }
-    .header-actions h1 { margin: 0; font-size: 32px; font-weight: 700; color: var(--text-color); }
-    .header-actions .actions { display:flex; gap: 12px; align-items: center; }
+    .header-actions h1 { margin: 0 0 16px 0; font-size: 32px; font-weight: 700; color: var(--text-color); }
+    .header-actions .actions { display: flex; gap: 12px; align-items: center; align-self: flex-end; }
 
-    /* Botó de crear llista (legacy) */
     .create-button {
         text-align: right;
         margin-right: 60px;
         margin-bottom: 32px;
     }
 
-    /* Botons generals */
     .btn {
         border-radius: 6px;
         font-size: 15px;
@@ -49,7 +45,6 @@
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
     }
 
-    /* Variants minimalistes */
     .btn-outline-primary {
         border-color: var(--btn-bg-primary);
         color: var(--btn-bg-primary);
@@ -127,7 +122,6 @@
         color: var(--btn-text-primary);
     }
 
-    /* Floating action button (Create) */
     .fab-add {
         position: fixed;
         bottom: 24px;
@@ -147,16 +141,90 @@
         transition: all 0.25s ease;
         display: inline-flex;
         align-items: center;
-        gap: 8px;
+        gap: 4px;
     }
 
     .fab-add:hover { transform: translateY(-4px); filter: brightness(0.95); color: var(--btn-text-primary); }
 
-    @media (max-width: 768px) {
-        .fab-add { right: 16px; bottom: 16px; padding: 10px 14px; font-size: 14px; }
+    @media (min-width: 769px) {
+        .button-group { display: none; }
+        .fab-add { display: none !important; }
+        .header-actions { flex-direction: column; align-items: flex-start; gap: 0; margin-bottom: 24px; }
+        .header-actions .actions { margin-top: 0; align-self: flex-end; }
+
+        .mobile-actions-container,
+        .mobile-actions-btn,
+        .mobile-actions-menu {
+            display: none !important;
+        }
+
+        #seccio-meves,
+        #seccio-compartides {
+            display: none !important;
+        }
+
+        .mobile-llistes {
+            display: block !important;
+        }
+
+        .mobile-llistes h1 {
+            display: none !important;
+        }
+
+        .mobile-llistes .inline-actions {
+            display: flex !important;
+            gap: 16px;
+            align-items: center;
+            margin-left: 16px;
+        }
+
+        .mobile-llistes .inline-actions .btn {
+            margin: 8px 0;
+            padding: 10px 18px;
+            font-size: 14px;
+        }
+
+        .mobile-llistes .inline-actions .btn-edit {
+            background: #eab308 !important;
+            color: #ffffff !important;
+            border: none !important;
+        }
+        .mobile-llistes .inline-actions .btn-edit:hover {
+            background: #ca8a04 !important;
+        }
+
+        .mobile-llistes .inline-actions .btn-share {
+            background: #22c55e !important;
+            color: #ffffff !important;
+            border: none !important;
+        }
+        .mobile-llistes .inline-actions .btn-share:hover {
+            background: #16a34a !important;
+        }
+
+        .mobile-llistes .inline-actions .btn-delete {
+            background: var(--bg-page) !important;
+            color: #ef4444 !important;
+            border: 1px solid var(--muted-border) !important;
+        }
+        .mobile-llistes .inline-actions .btn-delete:hover {
+            background: rgba(15,23,36,0.03) !important;
+            color: #ef4444 !important;
+        }
     }
 
-    /* Top action buttons (consistent with other index views) */
+    @media (max-width: 768px) {
+        .fab-add { right: 16px; bottom: 16px; padding: 12px 20px; width: auto; height: auto; justify-content: center; }
+        .fab-add .btn-icon { margin-right: 4px; width: 22px; height: 22px; font-size: 18px; display:inline-flex; align-items:center; justify-content:center; }
+        .fab-add .fab-label { display: inline; }
+
+        .header-actions .actions { display: none; }
+
+        .mobile-llistes .inline-actions {
+            display: none !important;
+        }
+    }
+
     .btn-top {
         padding: 12px 20px;
         border-radius: 6px;
@@ -198,8 +266,69 @@
 
     .list-group-item:hover {
         background: var(--card-bg);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
         transform: translateX(5px);
+    }
+
+    @media (min-width: 769px) {
+        .list-group-item > .d-flex {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            gap: 10px;
+            align-items: center;
+            margin-left: auto;
+            width: auto;
+        }
+
+        .list-group-item > .d-flex > form {
+            margin: 0;
+        }
+        .list-group-item > .d-flex > a.btn,
+        .list-group-item > .d-flex > form > button,
+        .list-group-item > .d-flex > button {
+            margin-left: 0;
+            margin-bottom: 0;
+            min-width: 0;
+            padding: 6px 10px;
+            box-sizing: border-box;
+        }
+
+        .list-group-item > .d-flex > a.btn-outline-warning {
+            background: var(--btn-bg-primary) !important;
+            color: var(--btn-text-primary) !important;
+            border: none !important;
+        }
+
+        .list-group-item > .d-flex > a.btn-outline-primary {
+            background: #34a853 !important;
+            color: #ffffff !important;
+            border: none !important;
+        }
+        .list-group-item > .d-flex > a.btn-outline-primary:hover {
+            filter: brightness(0.95);
+        }
+
+        .list-group-item > .d-flex > form > button.btn-danger {
+            background: var(--bg-page) !important;
+            color: #ef4444 !important;
+            border: 1px solid var(--muted-border) !important;
+        }
+        .list-group-item > .d-flex > form > button.btn-danger:hover {
+            background: rgba(15,23,36,0.03) !important;
+        }
+
+    }
+
+    @media (max-width: 768px) {
+        .list-group-item .d-flex { flex-direction: column; gap: 10px; align-items: stretch; }
+        .list-group-item .d-flex > a.btn,
+        .list-group-item .d-flex > form > button,
+        .list-group-item .d-flex > button {
+            width: 100%;
+            min-width: auto;
+            padding: 12px 16px;
+        }
+        .list-group-item .d-flex { margin-top: 12px; }
     }
 
     .alert {
@@ -233,7 +362,7 @@
 
     .llista-info {
         font-size: 13px;
-        color: #000; /* stronger, black for product/share metadata */
+        color: #000;
         margin-left: 20px;
         margin-top: 5px;
     }
@@ -246,7 +375,6 @@
         display: block;
     }
 
-    /* Vista mòbil: amaguem pestanyes i mostrem una llista unificada */
     .mobile-llistes {
         display: none;
     }
@@ -256,7 +384,7 @@
         inset: 0;
         background: rgba(0, 0, 0, 0);
         display: none;
-        z-index: 2147479000; /* sota el menú */
+        z-index: 2147479000;
         pointer-events: auto;
     }
 
@@ -286,14 +414,16 @@
             margin-bottom: 16px;
         }
 
-        /* Use margins for lateral spacing on mobile and keep minimal inner padding */
         .list-group-item {
-            margin: 0 14px 12px 14px; /* top/right/bottom/left */
-            padding: 16px; /* increased inner padding for better touch and spacing */
+            position: relative;
+            cursor: pointer;
+            margin: 0 14px 12px 14px;
+            padding: 16px 80px 16px 16px; 
             border-radius: 10px;
+            overflow: visible;
+            z-index: 2;
         }
 
-        /* Shared lists: reserve inner space to avoid overlap with the actions button */
         .list-group-item.shared {
             position: relative;
             cursor: pointer;
@@ -301,77 +431,74 @@
             overflow: visible;
             transform: none !important;
             box-shadow: none !important;
-            margin: 0 14px 12px 14px; /* same lateral margin */
-            padding: 16px 80px 16px 16px; /* larger right padding to keep text clear of the menu button */
+            margin: 0 14px 12px 14px;
+            padding: 16px 80px 16px 16px;
             border-radius: 10px;
         }
 
-        /* Ensure names and meta keep consistent left spacing */
         #nomLlista { margin-left: 0; font-size: 16px; display:block; }
         .llista-info { margin-left: 0; margin-top: 6px; font-size: 13px; color: #000; }
 
         .mobile-actions-container {
             position: absolute;
-            top: 12px;
+            top: 16px;
             right: 16px;
             z-index: 9998;
         }
 
         .mobile-actions-btn {
-            background: none;
+            background: transparent;
             border: none;
-            color: var(--icon-color);
-            border-radius: 50%;
-            width: 36px;
-            height: 36px;
+            color: #000;
+            border-radius: 6px;
+            width: 48px;
+            height: 48px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
+            font-size: 30px;
+            font-weight: bold;
             transition: background 0.2s ease;
         }
 
         .mobile-actions-btn:hover {
-            background: rgba(15,23,36,0.04);
+            background: transparent;
         }
 
         .mobile-actions-menu {
             position: fixed;
-            left: auto; /* la posició la calcula el JS en funció del botó */
+            left: auto;
             top: 0;
-            background: var(--bg-page); /* menu background matches page */
+            background: #fff !important;
             border: 1px solid var(--muted-border);
             border-radius: 8px;
             padding: 8px 0;
             min-width: 180px;
             max-width: calc(100vw - 32px);
             max-height: 70vh;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
             display: none;
             z-index: 2147480000;
-            overflow: auto; /* allow scrolling if too tall */
+            overflow: auto;
             pointer-events: auto;
             box-sizing: border-box;
         }
 
-        /* Mobile-specific visibility tweaks */
-        /* Hide the top-right create button next to the title on small screens */
         .header-actions .actions { display: none !important; }
-        /* Remove the duplicate small title in mobile list view so only the main header remains */
         .mobile-llistes h1 { display: none !important; }
 
         .mobile-actions-menu a,
         .mobile-actions-menu button {
-            width: calc(100% - 20px); /* keep inside container */
+            width: calc(100% - 20px);
             text-align: left;
-            background: var(--card-bg); /* each item container in white */
+            background: var(--card-bg);
             border: none;
             color: var(--text-color);
             padding: 10px 14px;
             font-size: 14px;
             display: block;
             border-radius: 6px;
-            margin: 0 10px 8px 10px; /* add spacing between items */
+            margin: 0 10px 8px 10px;
             box-sizing: border-box;
         }
 
@@ -383,7 +510,6 @@
             background: rgba(15,23,36,0.04);
         }
 
-        /* Ensure any .btn inside mobile menu matches the same look */
         .mobile-actions-menu .btn {
             background: var(--card-bg) !important;
             color: var(--text-color) !important;
@@ -404,23 +530,23 @@
 </style>
 
 <div class="container py-4">
-    <!-- Header: title + create -->
+   
     <div class="header-actions">
         <h1 class="page-title">Les meves llistes</h1>
         <div class="actions">
-            <a href="{{ route('llistes.create') }}" class="btn-top btn-top-main"><span class="btn-icon" aria-hidden="true">+</span> Crear llista</a>
+            <a href="{{ route('llistes.create') }}"  class="btn-top btn-top-main"><span class="btn-icon" aria-hidden="true">+</span>Crear llista</a>
         </div>
     </div>
 
-    <!-- Botons principals -->
+
     <div class="button-group text-center mb-5">
         <a href="#" class="btn btn-outline-primary" onclick="mostrarSeccio('meves'); return false;" id="btn-meves">Les meves llistes</a>
  
     </div>
 
-    <!-- Vista unificada per a mòbil -->
+    <!-- Vista per a mòbil -->
     <div class="mobile-llistes">
-        <h1>Les meves llistes</h1>
+        <h1 style="margin-left: 16px;">Les meves llistes</h1>
 
         <div id="mobile-menu-overlay" class="mobile-menu-overlay"></div>
 
@@ -438,11 +564,13 @@
         <ul class="list-group">
             @foreach($totesLlistes as $index => $item)
             @php $llista = $item['llista']; @endphp
+
+             <!-- Aqui mostrem les llistes personals i les compartides -->
             <li class="list-group-item d-flex justify-content-between align-items-center {{ $item['tipus'] === 'compartida' ? 'shared' : '' }}" onclick="window.location='{{ route('llistes.editar', $llista->id_llista_compra) }}'">
                 <div>
                     <strong id="nomLlista">{{ $llista->nom }}</strong>
                     <div class="llista-info">
-                        {{ $llista->productes->count() }} productes
+                        {{ $llista->productes_count }} productes
                         @if($item['tipus'] === 'compartida')
                             @if($llista->pivot->rol === 'visualitzador')
                                 · <span style="color: #60a5fa;">👁️ Visualitzador</span>
@@ -456,6 +584,27 @@
                         @endif
                     </div>
                 </div>
+
+                <div class="inline-actions" onclick="event.stopPropagation();">
+                    @if($item['tipus'] === 'meva')
+                        <a href="{{ route('llistes.editar', $llista->id_llista_compra) }}" class="btn btn-edit">Editar</a>
+                        <a href="{{ route('llistes.compartir.mostrar', $llista->id_llista_compra) }}" class="btn btn-share">Compartir</a>
+                        <form action="{{ route('llistes.eliminar', $llista->id_llista_compra) }}" method="POST" onsubmit="return confirm('Segur que vols eliminar aquesta llista?');" style="margin: 0;">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-delete">Eliminar</button>
+                        </form>
+                    @else
+                        <a href="{{ route('llistes.editar', $llista->id_llista_compra) }}" class="btn btn-edit">{{ $llista->pivot->rol === 'administrador' ? 'Editar' : 'Veure' }}</a>
+                        <form action="{{ route('llistes.sortir', $llista->id_llista_compra) }}" method="POST" onsubmit="return confirm('Estàs segur que vols sortir d\'aquesta llista compartida?');" style="margin: 0;">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-delete">Sortir</button>
+                        </form>
+                    @endif
+                </div>
+
+                <!-- Menú 3 punts per mòbil -->
                 <div class="mobile-actions-container" onclick="event.stopPropagation();">
                     <button class="mobile-actions-btn" aria-label="Més opcions" onclick="toggleMobileMenu(event, 'menu-{{ $index }}')">⋮</button>
                     <div id="menu-{{ $index }}" class="mobile-actions-menu">
@@ -486,14 +635,12 @@
         @endif
     </div>
 
-    <!-- Floating create button (bottom-right) -->
-    <a href="{{ route('llistes.create') }}" class="fab-add"><span class="btn-icon" aria-hidden="true" style="margin-right:-7px;">+</span>Crear llista</a>
+    <a href="{{ route('llistes.create') }}" class="fab-add"><span class="btn-icon" aria-hidden="true" style="margin-right:4px;">+</span><span class="fab-label">Crear llista</span></a>
 
     @if(session('success'))
     <div class="alert alert-success">{{ session('success') }}</div>
     @endif
 
-    <!-- SECCIÓ: Les meves llistes -->
     <div id="seccio-meves" class="section active">
         @if($llistes->count())
         <ul class="list-group">
@@ -502,7 +649,7 @@
                 <div>
                     <strong id="nomLlista">{{ $llista->nom }}</strong>
                     <div class="llista-info">
-                        {{ $llista->productes->count() }} productes
+                        {{ $llista->productes_count }} productes
                         @if($llista->usuarisCompartits && $llista->usuarisCompartits->count() > 0)
                         · Compartida amb {{ $llista->usuarisCompartits->count() }} {{ $llista->usuarisCompartits->count() == 1 ? 'persona' : 'persones' }}
                         @endif
@@ -533,7 +680,6 @@
         @endif
     </div>
 
-    <!-- SECCIÓ: Llistes compartides amb mi -->
     <div id="seccio-compartides" class="section">
         @if($llistesCompartides->count())
         <ul class="list-group">
@@ -542,7 +688,7 @@
                 <div>
                     <strong id="nomLlista">{{ $llista->nom }}</strong>
                     <div class="llista-info">
-                        {{ $llista->productes->count() }} productes
+                        {{ $llista->productes_count }} productes
                         @if($llista->pivot->rol === 'visualitzador')
                             · <span style="color: #60a5fa;">👁️ Visualitzador</span>
                         @else
@@ -572,18 +718,18 @@
         @endif
     </div>
 </div>
+    <!-- Fem un script per a controlar el menú de 3 punts en mòbil. -->
 
 <script>
     function mostrarSeccio(tipus) {
-        // Amagar totes les seccions
         document.getElementById('seccio-meves').classList.remove('active');
         document.getElementById('seccio-compartides').classList.remove('active');
 
-        // Treure l'estat actiu dels botons
+   
         document.getElementById('btn-meves').classList.remove('active');
         document.getElementById('btn-compartides').classList.remove('active');
 
-        // Mostrar la secció seleccionada
+     
         if (tipus === 'meves') {
             document.getElementById('seccio-meves').classList.add('active');
             document.getElementById('btn-meves').classList.add('active');
@@ -593,18 +739,19 @@
         }
     }
 
-    // Activar el botó "Les meves llistes" per defecte
+  
     document.getElementById('btn-meves').classList.add('active');
 </script>
+<!-- Aqui vam fer un script per a controlar com es comporta el menu de 3 punts -->
 <script>
-    // Toggle menú de tres punts en mòbil
+   
     function toggleMobileMenu(event, menuId) {
         event.stopPropagation();
         const menu = document.getElementById(menuId);
         const overlay = document.getElementById('mobile-menu-overlay');
         const isOpen = menu.style.display === 'block';
 
-        // Tancar altres menús i restaurar-los
+ 
         document.querySelectorAll('.mobile-actions-menu').forEach(m => {
             if (m.style.display === 'block') {
                 const phId = m.id + '-ph';
@@ -619,14 +766,12 @@
         if (overlay) overlay.style.display = 'none';
 
         if (!isOpen) {
-            // Obrim el menú i calculem posició relativa al botó (viewport)
             const btn = event.currentTarget;
             const rect = btn.getBoundingClientRect();
             menu.style.display = 'block';
             menu.style.zIndex = '2147480000';
             menu.style.pointerEvents = 'auto';
 
-            // Mou el menú al body per evitar stacking contexts, guardant placeholder
             const placeholderId = menuId + '-ph';
             let placeholder = document.getElementById(placeholderId);
             if (!placeholder) {
@@ -637,7 +782,6 @@
             document.body.appendChild(menu);
             if (overlay) overlay.style.display = 'block';
 
-            // Necessitem ample/alt després de mostrar-lo
             const menuWidth = menu.offsetWidth || 200;
             const menuHeight = menu.offsetHeight || 120;
             let left = rect.right - menuWidth;
@@ -662,7 +806,6 @@
         }
     }
 
-    // Tancar menús si fas clic fora
     document.addEventListener('click', () => {
         document.querySelectorAll('.mobile-actions-menu').forEach(m => {
             const phId = m.id + '-ph';

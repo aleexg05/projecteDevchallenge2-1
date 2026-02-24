@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 
 class UserController extends Controller
 {
-    // Mostra el panell de l'usuari amb les seves llistes
+    // Mostrem el panell de l'usuari amb les seves llistes
     public function dashboard()
     {
         /** @var \App\Models\User $usuari */
@@ -22,7 +22,6 @@ class UserController extends Controller
         return view('usuari.dashboard', compact('llistesPropies', 'llistesCompartides'));
     }
 
-    // Opcional: mostra el perfil de l'usuari
     public function perfil()
     {
         /** @var \App\Models\User $usuari */
@@ -30,7 +29,6 @@ class UserController extends Controller
         return view('usuari.perfil', compact('usuari'));
     }
 
-    // Opcional: actualitza dades bàsiques de l'usuari
     public function actualitzarPerfil(Request $request)
     {
         $request->validate([

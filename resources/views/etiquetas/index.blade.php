@@ -4,20 +4,17 @@
 
 @section('content')
 <style>
-    /* Text base (usar variable de tema) */
     * {
         color: var(--text-color);
     }
 
-    /* Botó de crear etiqueta més avall i a la dreta */
-    .create-button {
+     .create-button {
         text-align: right;
         margin-right: 60px;
         margin-bottom: 32px;
     }
     
 
-    /* Botons generals */
     .btn {
         margin-top:20px;
         border-radius: 6px;
@@ -67,7 +64,6 @@
         color: var(--btn-text-primary);
     }
 
-    /* Botons d'acció coherents (crear / tornar) */
     .btn-top {
         padding: 12px 20px;
         border-radius: 6px;
@@ -137,19 +133,29 @@
         list-style: none;
     }
 
+    .list-group {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    @media (min-width: 769px) {
+        .list-group {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
     .list-group-item {
         border: 1px solid var(--muted-border);
-        padding: 4px 10px; /* tightened vertical padding */
+        padding: 12px 16px;
         border-radius: 8px;
-        margin-bottom: 6px; /* slightly tighter spacing between items */
+        margin-bottom: 0;
         background: var(--card-bg);
         transition: all 0.18s ease;
     }
 
-    /* Make label slightly smaller and tighten line-height to reduce item height */
     #nomEtiqueta { font-size: 16px; line-height: 1.15; }
 
-    /* Botó flotant (FAB) */
     .fab-create {
         position: fixed;
         bottom: 32px;
@@ -157,8 +163,8 @@
         width: auto;
         padding: 14px 24px;
         border-radius: 999px;
-        background: var(--btn-bg-primary); /* primary blue */
-        color: var(--btn-text-primary); /* white */
+        background: var(--btn-bg-primary); 
+        color: var(--btn-text-primary); 
         font-weight: 700;
         border: none;
         box-shadow: 0 10px 30px rgba(37,99,235,0.12);
@@ -177,7 +183,6 @@
         transform: translateY(-2px);
     }
 
-    /* Menu desplegable (copiat de categories) */
     .menu-btn-categoria {
         background: none;
         border: none;
@@ -259,6 +264,17 @@
             padding: 12px 16px;
             font-size: 14px;
         }
+        
+        .menu-btn-categoria {
+            font-size: 30px !important;
+            font-weight: bold !important;
+            width: 48px !important;
+            height: 48px !important;
+            padding: 8px 12px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
     }
 
     .list-group-item:hover {
@@ -307,11 +323,21 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        padding: 8px;
+        margin: -8px;
     }
 
     .back-arrow:hover {
         color: var(--btn-text-primary);
         transform: translateX(-4px);
+    }
+
+    @media (min-width: 769px) {
+        .back-arrow {
+            font-size: 36px;
+            padding: 12px;
+            margin: -12px;
+        }
     }
 
     .container {
@@ -324,7 +350,6 @@
         padding-bottom: 24px;
     }
 
-    /* Estils específics per a mòbil */
     @media (max-width: 768px) {
         .etiquetas-container {
             padding-top: 80px;
@@ -372,6 +397,62 @@
             padding-bottom: 40px;
         }
 
+        .inline-actions {
+            display: none !important;
+        }
+    }
+
+    @media (min-width: 769px) {
+        .menu-btn-categoria {
+            display: none !important;
+        }
+
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .inline-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .inline-actions .btn {
+            margin: 0;
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        .inline-actions .btn-edit {
+            background: #22c55e !important;
+            color: #ffffff !important;
+            border: none !important;
+        }
+        .inline-actions .btn-edit:hover {
+            background: #16a34a !important;
+        }
+
+        .inline-actions .btn-delete {
+            background: var(--bg-page) !important;
+            color: #ef4444 !important;
+            border: 1px solid var(--muted-border) !important;
+        }
+        .inline-actions .btn-delete:hover {
+            background: rgba(15,23,36,0.03) !important;
+            color: #ef4444 !important;
+        }
+    }
+
+    .category-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+    }
+
 </style>
 
 <div class="container py-4 etiquetas-container">
@@ -381,6 +462,7 @@
     @endphp
     <h1 class="page-title mb-4" style="margin-top: 0;">
         <a href="{{ $href }}" class="back-arrow" data-edit-url="{{ $editUrl }}">‹</a>
+        🏷️ Etiquetes
     </h1>
 
     @if(session('success'))
@@ -395,7 +477,6 @@
         <a href="{{ route('etiquetas.create', ['return_to' => $returnTo, 'id_llista' => isset($llista) ? $llista->id_llista_compra : null]) }}" class="fab-create"><span class="btn-icon" aria-hidden="true">+</span> Crear etiqueta</a>
     @endif
 
-    <!-- Etiquetes -->
     @if($etiquetas->count())
         <ul class="list-group">
             @foreach($etiquetas as $etiqueta)
@@ -404,6 +485,7 @@
                         <strong id="nomEtiqueta">{{ $etiqueta->etiqueta_producte }}</strong>
                         @if($potEditar)
                             <div style="position: relative;">
+                                <!-- Menú 3 punts per mòbil -->
                                 <button class="menu-btn-categoria" onclick="toggleCategoriaMenu(event, 'menu-{{ $etiqueta->id_etiqueta }}')">⋮</button>
                                 <div id="menu-{{ $etiqueta->id_etiqueta }}" class="categoria-menu">
                                     <a href="{{ route('etiquetas.editar', ['id_etiqueta' => $etiqueta->id_etiqueta, 'id_llista' => isset($llista) ? $llista->id_llista_compra : null, 'return_to' => $returnTo]) }}">Editar</a>
@@ -412,6 +494,16 @@
                                         @method('DELETE')
                                         <input type="hidden" name="id_llista" value="{{ isset($llista) ? $llista->id_llista_compra : '' }}">
                                         <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                                    </form>
+                                </div>
+
+                                <div class="inline-actions">
+                                    <a href="{{ route('etiquetas.editar', ['id_etiqueta' => $etiqueta->id_etiqueta, 'id_llista' => isset($llista) ? $llista->id_llista_compra : null, 'return_to' => $returnTo]) }}" class="btn btn-edit">Editar</a>
+                                    <form action="{{ route('etiquetas.destroy', $etiqueta->id_etiqueta) }}" method="POST" onsubmit="return confirm('Segur que vols eliminar aquesta etiqueta?');" style="margin: 0;">
+                                        @csrf
+                                        @method('DELETE')
+                                        <input type="hidden" name="id_llista" value="{{ isset($llista) ? $llista->id_llista_compra : '' }}">
+                                        <button type="submit" class="btn btn-delete">Eliminar</button>
                                     </form>
                                 </div>
                             </div>
@@ -430,6 +522,7 @@
         </div>
     @endif
 
+<!-- Fem un script per a controlar el menú de 3 punts en mòbil. -->
 <script>
     function toggleCategoriaMenu(event, menuId) {
         event.stopPropagation();

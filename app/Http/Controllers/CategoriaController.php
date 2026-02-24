@@ -7,11 +7,12 @@ use App\Models\Categoria;
 use App\Models\LlistaCompra;
 use App\Http\Controllers\Etiqueta;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 
 
 class CategoriaController extends Controller
 {
-    // Mètode helper per verificar si l'usuari pot editar la llista
+    // Mètode  per verificar si l'usuari pot editar la llista
     private function potEditar($llista)
     {
         $usuari = Auth::user();
@@ -21,22 +22,29 @@ class CategoriaController extends Controller
             return true;
         }
         
-        // Comprovar si és un usuari compartit amb rol d'administrador
+        // Comprovem si és un usuari compartit amb rol d'administrador
         $compartit = $llista->usuarisCompartits()->where('user_id', $usuari->id)->first();
         
         return $compartit && $compartit->pivot->rol === 'administrador';
     }
 
     /**
-     * Mostra totes les categories.
+     * Mostrem totes les categories.
      */
     public function index($id_llista)
     {
         // Carreguem la llista
         $llista = LlistaCompra::findOrFail($id_llista);
 
-        // Categories només d'aquesta llista
-        $categories = Categoria::where('id_llista_compra', $llista->id_llista_compra)->get();
+        // Cache categories per list and include product counts to avoid N+1 queries
+        $cacheKey = "llista:{$id_llista}:categories";
+        $categories = Cache::remember($cacheKey, now()->addMinutes(5), function () use ($llista) {
+            return Categoria::where('id_llista_compra', $llista->id_llista_compra)
+                ->withCount('productes')
+                ->orderBy('created_at')
+                ->orderBy('id_categoria')
+                ->get();
+        });
         
         $potEditar = $this->potEditar($llista);
 
@@ -48,7 +56,7 @@ class CategoriaController extends Controller
         $categoria = Categoria::findOrFail($id_categoria);
         $llista = LlistaCompra::findOrFail($categoria->id_llista_compra);
         
-        // Verificar permisos
+        // Verifiquem si te permisos
         if (!$this->potEditar($llista)) {
             abort(403, 'No tens permisos per editar categories d\'aquesta llista');
         }
@@ -62,7 +70,7 @@ class CategoriaController extends Controller
         $categoria = Categoria::findOrFail($id);
         $llista = LlistaCompra::findOrFail($categoria->id_llista_compra);
 
-        // Verificar permisos
+        // Verifiquem si te permisos
         if (!$this->potEditar($llista)) {
             abort(403, 'No tens permisos per eliminar categories d\'aquesta llista');
         }
@@ -70,10 +78,13 @@ class CategoriaController extends Controller
         // Guardem l'ID de la llista abans d'eliminar
         $id_llista = $categoria->id_llista_compra;
 
-        // Eliminar productes associats abans d'eliminar la categoria
+        // Eliminem productes associats abans d'eliminar la categoria
         $categoria->productes()->delete();
 
         $categoria->delete();
+
+        // Clear cached categories for this list
+        Cache::forget("llista:{$id_llista}:categories");
 
         return redirect()->route('categories.index', $id_llista);
     }
@@ -82,7 +93,7 @@ class CategoriaController extends Controller
     {
         $llista = LlistaCompra::findOrFail($id_llista);
         
-        // Verificar permisos
+        // Verifiquem si te permisos
         if (!$this->potEditar($llista)) {
             abort(403, 'No tens permisos per crear categories en aquesta llista');
         }
@@ -94,7 +105,7 @@ class CategoriaController extends Controller
     {
         $llista = LlistaCompra::findOrFail($id_llista);
         
-        // Verificar permisos
+        // Verifiquem si te permisos
         if (!$this->potEditar($llista)) {
             abort(403, 'No tens permisos per crear categories en aquesta llista');
         }
@@ -103,7 +114,7 @@ class CategoriaController extends Controller
             'nom_categoria' => 'required|string|max:50',
         ]);
 
-        // Verificar si ja existeix una categoria amb aquest nom en aquesta llista
+        // Verifiquem si ja existeix una categoria amb aquest nom en aquesta llista
         $categoriaExistent = Categoria::where('id_llista_compra', $id_llista)
             ->where('nom_categoria', $request->nom_categoria)
             ->exists();
@@ -115,10 +126,14 @@ class CategoriaController extends Controller
         // Creem la categoria vinculada a la llista
         Categoria::create([
             'nom_categoria' => $request->nom_categoria,
-            'id_llista_compra' => $id_llista,   // 🔹 aquí vinculem la categoria a la llista
+            'id_llista_compra' => $id_llista,   
         ]);
 
-        return redirect()->route('llistes.editar', $id_llista);
+        // Clear cache so changes appear immediately
+        Cache::forget("llista:{$id_llista}:categories");
+
+        // Redirect to category management for this list
+        return redirect()->route('categories.index', $id_llista);
     }
 
     public function actualitzar(Request $request, $id_categoria)
@@ -130,7 +145,7 @@ class CategoriaController extends Controller
         $categoria = Categoria::findOrFail($id_categoria);
         $llista = LlistaCompra::findOrFail($categoria->id_llista_compra);
 
-        // Verificar permisos
+        // Verifiquem si te permisos
         if (!$this->potEditar($llista)) {
             abort(403, 'No tens permisos per actualitzar categories d\'aquesta llista');
         }
@@ -138,7 +153,7 @@ class CategoriaController extends Controller
         // Guardem l'ID de la llista abans d'actualitzar
         $id_llista = $categoria->id_llista_compra;
 
-        // Verificar si ja existeix una altra categoria amb aquest nom en aquesta llista
+        // Verifiquem si ja existeix una altra categoria amb aquest nom en aquesta llista
         $categoriaExistent = Categoria::where('id_llista_compra', $id_llista)
             ->where('nom_categoria', $request->nom_categoria)
             ->where('id_categoria', '!=', $id_categoria)
@@ -151,7 +166,10 @@ class CategoriaController extends Controller
         $categoria->nom_categoria = $request->nom_categoria;
         $categoria->save();
 
-        // 👉 Passem l'ID de la llista a la ruta
+        // Clear cache so updates appear immediately
+        Cache::forget("llista:{$id_llista}:categories");
+
+        //  Passem l'id de la llista a la ruta
         return redirect()->route('categories.index', $id_llista);
     }
 }

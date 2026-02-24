@@ -4,7 +4,7 @@
 
 @section('content')
 <style>
-    /* Use theme text color */
+    
     * {
         color: var(--text-color);
     }
@@ -13,10 +13,10 @@
         background: var(--select-bg);
         border: 1px solid rgba(2,2,2,0.08);
         color: var(--text-color);
-        padding: 16px 18px;
+        padding: 14px 16px;
         border-radius: 10px;
         transition: all 0.2s ease;
-        font-size: 18px;
+        font-size: 16px;
         width: 100%;
         box-sizing: border-box;
     }
@@ -29,16 +29,22 @@
         background: var(--select-bg);
         border-color: var(--btn-bg-primary);
         color: var(--text-color);
-        box-shadow: 0 0 0 0.08rem rgba(33,150,245,0.12);
+        box-shadow: 0 8px 30px rgba(33,150,245,0.12);
         outline: none;
     }
 
     .form-label {
         color: var(--text-color);
         font-weight: 600;
-        margin-bottom: 14px;
-        font-size: 18px;
+        margin-bottom: 10px;
+        font-size: 16px;
         display: block;
+        text-align: left;
+    }
+
+   
+    .mb-3 {
+        margin-bottom: 24px;
     }
 
     .btn {
@@ -59,7 +65,6 @@
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
     }
 
-    /* ensure any small translucent backgrounds are replaced */
     .alert, .card { background: var(--card-bg); border: 1px solid var(--muted-border); }
 
     .btn-outline-primary {
@@ -89,7 +94,6 @@
         padding: 0 20px;
     }
 
-    /* Targeta del formulari */
     .form-card {
         background: var(--card-bg);
         border: 1px solid var(--muted-border);
@@ -98,10 +102,8 @@
         box-shadow: 0 8px 32px var(--muted-shadow);
     }
 
-    /* Ensure container elements use card background */
     .container, .form-card, .card { background: var(--card-bg); }
 
-    /* Títol principal */
     .page-title {
         font-size: 28px;
         font-weight: 700;
@@ -114,7 +116,41 @@
         color: var(--text-color);
     }
 
-    /* Responsive per mòbil */
+    .btn-save {
+        border: none;
+        background: #3b82f6;
+        color: #ffffff;
+        font-weight: 600;
+        padding: 12px 24px;
+    }
+    .btn-save:hover {
+        background: #2563eb;
+        color: #ffffff;
+    }
+    .btn-cancel {
+        border: 1px solid var(--muted-border);
+        background: var(--bg-page);
+        color: #ef4444;
+        padding: 12px 24px;
+    }
+    .btn-cancel:hover {
+        background: rgba(15,23,36,0.03);
+        color: #ef4444;
+    }
+
+    .buttons-container {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 16px;
+        margin-top: 24px;
+    }
+
+    .buttons-container .btn {
+        margin: 0;
+    }
+
     @media (max-width: 768px) {
         .page-title {
             font-size: 32px;
@@ -128,7 +164,7 @@
         .btn {
             width: 100%;
             margin-right: 0;
-            margin-bottom: 12px;
+            margin-bottom: 0;
             font-size: 17px;
         }
 
@@ -142,9 +178,14 @@
         }
 
         .buttons-container {
-            display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 12px;
+            align-items: center;
+        }
+        .buttons-container .btn {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
         }
     }
 </style>
@@ -152,6 +193,7 @@
 <div class="container" style="padding-top: 80px; padding-bottom: 40px;">
     <h1 class="page-title">📋Crear categoria</h1>
 
+    <!-- Comprovem si ha errors de validació i els mostrem -->
     <div class="form-card">
         @if ($errors->any())
             <div class="alert alert-danger" style="background: rgba(220, 38, 38, 0.2); border: 1px solid rgba(220, 38, 38, 0.5); color: var(--text-color); border-radius: 10px; padding: 15px; margin-bottom: 20px;">
@@ -170,7 +212,7 @@
                 <input type="text" name="nom_categoria" id="nom_categoria" class="form-control" placeholder="Escriu el nom de la categoria..." value="{{ old('nom_categoria') }}" required>
             </div>
 
-            <div class="text-center mt-4 buttons-container">
+            <div class="buttons-container">
                 <button type="submit" class="btn btn-save">Guardar categoria</button>
                 <a href="{{ route('categories.index', $id_llista) }}" class="btn btn-cancel">Cancel·lar</a>
             </div>

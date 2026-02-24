@@ -54,14 +54,14 @@
     }
 
     .btn-danger {
-        background-color: rgba(239, 68, 68, 0.2);
-        border-color: #ef4444;
+        background-color: var(--bg-page);
+        border: 1px solid var(--muted-border);
         color: #ef4444;
     }
 
     .btn-danger:hover {
-        background-color: #ef4444;
-        color: var(--btn-text-primary);
+        background-color: rgba(15,23,36,0.03);
+        color: #ef4444;
     }
 
     .container {

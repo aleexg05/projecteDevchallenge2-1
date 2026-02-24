@@ -15,7 +15,7 @@ return new class extends Migration
             $table->unsignedBigInteger('id_llista_compra')->nullable();
             $table->timestamps();
 
-            // Foreign key per llista
+            
             $table->foreign('id_llista_compra')
                 ->references('id_llista_compra')
                 ->on('llistes_compra')

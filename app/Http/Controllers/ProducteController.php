@@ -11,7 +11,7 @@ use App\Models\Categoria;
 
 class ProducteController extends Controller
 {
-    // Mètode helper per verificar si l'usuari pot editar la llista
+    // Mètode  per verificar si l'usuari pot editar la llista
     private function potEditar($llista)
     {
         $usuari = Auth::user();
@@ -21,19 +21,19 @@ class ProducteController extends Controller
             return true;
         }
         
-        // Comprovar si és un usuari compartit amb rol d'administrador
+        // Comprovem si és un usuari compartit amb rol d'administrador
         $compartit = $llista->usuarisCompartits()->where('user_id', $usuari->id)->first();
         
         return $compartit && $compartit->pivot->rol === 'administrador';
     }
 
-    // Verificar si l'usuari té accés a la llista (propietari o compartit)
+    // Verifiquem si l'usuari té accés a la llista (propietari o compartit)
     private function verificarAcces($id_llista)
     {
         $llista = LlistaCompra::findOrFail($id_llista);
         $usuari = Auth::user();
 
-        // Verificar si és el propietari o té accés compartit
+        // Verifiquem si és el propietari o té accés compartit
         if ($llista->user_id !== $usuari->id && !$usuari->llistesCompartides->contains($llista)) {
             abort(403, 'No tens permís per accedir a aquesta llista');
         }
@@ -41,7 +41,7 @@ class ProducteController extends Controller
         return $llista;
     }
 
-    // Mostrar productes d'una llista
+    // Mostrem productes d'una llista
     public function index($id_llista)
     {
         $llista = $this->verificarAcces($id_llista);
@@ -56,7 +56,7 @@ class ProducteController extends Controller
     {
         $llista = $this->verificarAcces($id_llista);
         
-        // Verificar permisos d'edició
+        // Verifiquem permisos d'edició
         if (!$this->potEditar($llista)) {
             abort(403, 'No tens permisos per afegir productes a aquesta llista');
         }
@@ -67,12 +67,12 @@ class ProducteController extends Controller
         return view('producte.create', compact('llista', 'categories', 'etiquetas'));
     }
 
-    // Guardar un nou producte
+    // Guardem un nou producte
     public function store(Request $request, $id_llista)
     {
         $llista = $this->verificarAcces($id_llista);
 
-        // Verificar permisos d'edició
+        // Verifiquem permisos d'edició
         if (!$this->potEditar($llista)) {
             abort(403, 'No tens permisos per afegir productes a aquesta llista');
         }
@@ -84,7 +84,7 @@ class ProducteController extends Controller
             'comprat' => 'boolean',
         ]);
 
-        // Verificar si ja existeix un producte amb aquest nom en aquesta llista
+        // Verifiquem si ja existeix un producte amb aquest nom en aquesta llista
         $producteExistent = Producte::where('id_llista_compra', $id_llista)
             ->where('nom_producte', $request->nom_producte)
             ->exists();
@@ -109,7 +109,7 @@ class ProducteController extends Controller
     {
         $llista = $this->verificarAcces($id_llista);
 
-        // Verificar permisos d'edició
+        // Verifiquem permisos d'edició
         if (!$this->potEditar($llista)) {
             abort(403, 'No tens permisos per editar productes d\'aquesta llista');
         }
@@ -124,12 +124,12 @@ class ProducteController extends Controller
         return view('producte.editar', compact('llista', 'producte', 'categories', 'etiquetas'));
     }
 
-    // Actualitzar un producte
+    // Actualitzem un producte
     public function update(Request $request, $id_llista, $id_producte)
     {
         $llista = $this->verificarAcces($id_llista);
 
-        // Verificar permisos d'edició
+        // Verifiquem permisos d'edició
         if (!$this->potEditar($llista)) {
             abort(403, 'No tens permisos per actualitzar productes d\'aquesta llista');
         }
@@ -145,7 +145,7 @@ class ProducteController extends Controller
             'comprat' => 'boolean',
         ]);
 
-        // Verificar si ja existeix un altre producte amb aquest nom en aquesta llista
+        // Verifiquem si ja existeix un altre producte amb aquest nom en aquesta llista
         $producteExistent = Producte::where('id_llista_compra', $id_llista)
             ->where('nom_producte', $request->nom_producte)
             ->where('id_producte', '!=', $id_producte)
@@ -165,12 +165,12 @@ class ProducteController extends Controller
         return redirect()->route('llistes.editar', $id_llista);
     }
 
-    // Eliminar un producte
+    // Eliminem un producte
     public function destroy($id_llista, $id_producte)
     {
         $llista = $this->verificarAcces($id_llista);
 
-        // Verificar permisos d'edició
+        // Verifiquem permisos d'edició
         if (!$this->potEditar($llista)) {
             abort(403, 'No tens permisos per eliminar productes d\'aquesta llista');
         }

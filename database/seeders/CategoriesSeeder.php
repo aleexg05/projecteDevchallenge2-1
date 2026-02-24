@@ -20,7 +20,7 @@ class CategoriesSeeder extends Seeder
         if (!$llista) {
             $llista = LlistaCompra::create([
                 'nom' => 'Llista de la compra',
-                'user_id' => 1, // Assegura't que existeix un usuari amb ID 1
+                'user_id' => 1, 
             ]);
         }
 

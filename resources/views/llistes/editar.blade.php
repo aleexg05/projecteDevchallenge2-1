@@ -60,23 +60,63 @@
     }
 
     .btn-outline-primary {
-        border-color: var(--grad-primary-1);
-        color: var(--grad-primary-1);
-        background-color: var(--grad-primary-10);
+        border: none;
+        color: #ffffff;
+        background-color: #3b82f6;
     }
     .btn-outline-primary:hover {
-        background-color: var(--grad-primary-1);
-        color: #1a0b2e;
+        background-color: #2563eb;
+        color: #ffffff;
     }
 
     .btn-outline-secondary {
-        border-color: #60a5fa;
-        color: #60a5fa;
-        background-color: rgba(96, 165, 250, 0.1);
+        border: none;
+        color: #ffffff;
+        background-color: #22c55e;
     }
     .btn-outline-secondary:hover {
-        background-color: #60a5fa;
-        color: #0f3460;
+        background-color: #16a34a;
+        color: #ffffff;
+    }
+
+    .btn-productes {
+        border: none;
+        color: #ffffff;
+        background-color: #3b82f6;
+    }
+    .btn-productes:hover {
+        background-color: #2563eb;
+        color: #ffffff;
+    }
+
+    .btn-categories {
+        border: none;
+        color: #ffffff;
+        background-color: #8b5cf6;
+    }
+    .btn-categories:hover {
+        background-color: #7c3aed;
+        color: #ffffff;
+    }
+
+    .btn-etiquetes {
+        border: none;
+        color: #ffffff;
+        background-color: #f59e0b;
+    }
+    .btn-etiquetes:hover {
+        background-color: #d97706;
+        color: #ffffff;
+    }
+
+    .btn-compartir {
+        border: none !important;
+        color: #ffffff !important;
+        background-color: #22c55e !important;
+    }
+    .btn-compartir:hover {
+        background-color: #16a34a !important;
+        color: #ffffff !important;
     }
 
     h1, h3, h4 {
@@ -109,11 +149,21 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        padding: 8px;
+        margin: -8px;
     }
 
     .back-arrow:hover {
         color: var(--btn-text-primary);
         transform: translateX(-4px);
+    }
+
+    @media (min-width: 769px) {
+        .back-arrow {
+            font-size: 36px;
+            padding: 12px;
+            margin: -12px;
+        }
     }
 
     h4 {
@@ -126,27 +176,25 @@
         margin: 0 auto;
     }
 
-    /* Espaiat millor entre els botons d'accions */
     .button-group {
         display: flex;
         flex-wrap: wrap;
-        gap: 12px; /* separació uniforme entre botons */
+        gap: 12px;
         justify-content: center;
     }
     .button-group .btn {
         margin: 0; /* el gap ja gestiona l'espaiat */
     }
 
-    /* Menú de tres punts al header */
     .header-menu {
         position: relative;
     }
 
     .header-menu-btn {
-        background: none;
+        background: transparent;
         border: none;
         color: var(--icon-color);
-        border-radius: 50%;
+        border-radius: 6px;
         width: 32px;
         height: 32px;
         display: flex;
@@ -157,7 +205,7 @@
     }
 
     .header-menu-btn:hover {
-        background: rgba(0,0,0,0.03);
+        background: transparent;
     }
 
     .header-menu-list {
@@ -187,17 +235,20 @@
         font-size: 15px;
     }
 
-    /* Icon styling inside header menu (productes -> basket) */
     .header-menu-list a .icon-basket svg {
         width: 18px;
         height: 18px;
         display: block;
         flex: 0 0 18px;
+        color: #ffc107;
+    }
+
+    .icon-basket, .icon-basket svg {
+        color: #ffc107 !important;
     }
 
     .header-menu-list a:hover { background: rgba(15,23,36,0.04); }
 
-    /* Botó flotant per afegir producte (white variant on this view) */
     .fab-add {
         position: fixed;
         right: 20px;
@@ -230,6 +281,47 @@
             bottom: 16px;
             padding: 12px 16px;
         }
+
+        .desktop-actions {
+            display: none !important;
+        }
+        
+        .header-menu-btn {
+            font-size: 30px !important;
+            font-weight: bold;
+            width: 48px !important;
+            height: 48px !important;
+            padding: 8px 12px;
+        }
+    }
+
+    @media (min-width: 769px) {
+        .header-menu {
+            display: none !important;
+        }
+
+        .desktop-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .desktop-actions .btn {
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .desktop-actions .icon-basket svg {
+            width: 18px;
+            height: 18px;
+            display: block;
+            flex: 0 0 18px;
+        }
     }
 </style>
 
@@ -252,11 +344,15 @@
         </div>
     </div>
 
-    <!-- Botons d'accions -->
-    <div class="button-group justify-content-center mb-4">
+    <div class="desktop-actions">
+        <a href="{{ route('productes.index', $llista->id_llista_compra) }}" class="btn btn-productes"><span class="icon-basket" aria-hidden="true">@include('components.icon-basket')</span>{{ $potEditar ? 'Gestionar productes' : 'Veure productes' }}</a>
+        <a href="{{ route('categories.index', $llista->id_llista_compra) }}" class="btn btn-categories">📋 {{ $potEditar ? 'Gestionar categories' : 'Veure categories' }}</a>
+        <a href="{{ route('llistes.etiquetas.index', ['id_llista' => $llista->id_llista_compra, 'return_to' => route('llistes.editar', $llista->id_llista_compra)]) }}" class="btn btn-etiquetes">🏷️ {{ $potEditar ? 'Gestionar etiquetes' : 'Veure etiquetes' }}</a>
+        @if($potEditar)
+        <a href="{{ route('llistes.compartir.mostrar', $llista->id_llista_compra) }}" class="btn btn-compartir">🤝 Compartir</a>
+        @endif
     </div>
 
-    <!-- Productes agrupats per categories -->
     <h3 class="mt-3 mb-3">📋 Categories</h3>
 
     @php
@@ -280,7 +376,6 @@
         <p class="text-empty">No hi ha productes en aquesta llista.</p>
     @endforelse
 
-    <!-- Productes agrupats per etiquetes -->
     <h3 class="mt-5 mb-3">🏷️ Etiquetes</h3>
 
     @php
@@ -311,8 +406,9 @@
         <a href="{{ route('productes.create', $llista->id_llista_compra) }}" class="fab-add"><span class="btn-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span> Afegir producte</a>
     @endif
 </div>
+    <!-- Fem un script per a controlar el menú de 3 punts en mòbil. -->
+
 <script>
-    // Menú de tres punts al header
     function toggleHeaderMenu(event, menuId) {
         event.stopPropagation();
         const menu = document.getElementById(menuId);

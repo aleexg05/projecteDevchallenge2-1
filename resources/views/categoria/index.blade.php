@@ -4,19 +4,17 @@
 
 @section('content')
 <style>
-    /* Base text color (tema) */
+
     * {
         color: var(--text-color);
     }
 
-    /* Botó de crear categoria més avall i a la dreta */
     .create-button {
         text-align: right;
         margin-right: 60px;
         margin-bottom: 32px;
     }
 
-    /* Botons generals */
     .btn {
         border-radius: 6px;
         font-size: 15px;
@@ -36,7 +34,6 @@
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
     }
 
-    /* Variants minimalistes */
     .btn-outline-primary {
         border-color: #a78bfa;
         color: #a78bfa;
@@ -77,7 +74,6 @@
         color: var(--btn-text-primary);
     }
 
-    /* Botons d'acció coherents (crear / tornar) */
     .btn-top {
         padding: 12px 20px;
         border-radius: 6px;
@@ -145,7 +141,8 @@
         border-radius: 8px;
         background: var(--card-bg);
         transition: all 0.3s ease;
-        padding: 12px 16px 0 16px; /* remove bottom padding */
+        padding: 12px 16px;
+        margin-bottom: 12px;
     }
 
     .list-group-item:hover {
@@ -154,11 +151,16 @@
         transform: translateX(5px);
     }
 
-    /* Disposició en dues columnes auto-ajustables */
     .category-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        grid-template-columns: 1fr;
         gap: 16px;
+    }
+
+    @media (min-width: 769px) {
+        .category-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
     }
 
     .alert {
@@ -206,6 +208,8 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        padding: 8px;
+        margin: -8px;
     }
 
     .back-arrow:hover {
@@ -213,9 +217,40 @@
         transform: translateX(-4px);
     }
 
+    @media (min-width: 769px) {
+        .back-arrow {
+            font-size: 36px;
+            padding: 12px;
+            margin: -12px;
+        }
+    }
+
     .container {
         max-width: 1200px;
         margin: 0 auto;
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    /* Add small horizontal padding to the grid so items don't touch the viewport edges */
+    .category-grid {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    /* Ensure the page title and its icon have consistent spacing from the edges */
+    .page-title {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+    .page-title .icon-basket { margin-right: 8px; }
+
+    .header-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+        position: relative;
     }
 
     .create-button {
@@ -254,6 +289,35 @@
         align-items: center;
         justify-content: space-between;
         width: 100%;
+    }
+
+    /* Centering and spacing adjustments to match product/tag pages */
+    .categories-container {
+        padding-top: 64px;
+        padding-bottom: 24px;
+    }
+
+    @media (max-width: 768px) {
+        .categories-container {
+            padding-top: 80px;
+            padding-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 34px;
+            justify-content: flex-start;
+            padding-left: 8px;
+        }
+    }
+
+    /* Make the grid use the full container width so cards stretch more */
+    .category-grid {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding-left: 8px;
+        padding-right: 8px;
+        gap: 20px;
     }
 
     .menu-btn-categoria {
@@ -330,14 +394,63 @@
             padding: 12px 16px;
             font-size: 14px;
         }
+
+        .inline-actions {
+            display: none !important;
+        }
+    }
+
+    @media (min-width: 769px) {
+        .menu-btn-categoria {
+            display: none !important;
+        }
+
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .inline-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .inline-actions .btn {
+            margin: 0;
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        .inline-actions .btn-edit {
+            background: #22c55e !important;
+            color: #ffffff !important;
+            border: none !important;
+        }
+        .inline-actions .btn-edit:hover {
+            background: #16a34a !important;
+        }
+
+        .inline-actions .btn-delete {
+            background: var(--bg-page) !important;
+            color: #ef4444 !important;
+            border: 1px solid var(--muted-border) !important;
+        }
+        .inline-actions .btn-delete:hover {
+            background: rgba(15,23,36,0.03) !important;
+            color: #ef4444 !important;
+        }
     }
 </style>
 
-<div class="container" style="padding-top: 80px; padding-bottom: 0;">
-    <h1 class="page-title" style="margin-top: 0;">
-        <a href="{{ route('llistes.editar', $llista->id_llista_compra) }}" class="back-arrow">‹</a>
-        📋 Categories
-    </h1>
+<div class="container categories-container" style="padding-top: 80px; padding-bottom: 0;">
+    <div class="header-actions">
+        <h1 class="page-title" style="margin-top: 0; display:flex; align-items:center; justify-content:flex-start;">
+            <a href="{{ route('llistes.editar', $llista->id_llista_compra) }}" class="back-arrow">‹</a>
+            📋 Categories
+        </h1>
+    </div>
 
     @if(session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
@@ -354,6 +467,7 @@
                         <strong id="nomCategoria">{{ $categoria->nom_categoria }}</strong>
                         @if($potEditar)
                             <div style="position: relative;">
+                                <!-- Menú 3 punts per mòbil -->
                                 <button class="menu-btn-categoria" onclick="toggleCategoriaMenu(event, 'menu-{{ $categoria->id_categoria }}')">⋮</button>
                                 <div id="menu-{{ $categoria->id_categoria }}" class="categoria-menu">
                                     <a href="{{ route('categories.editar', $categoria->id_categoria) }}">Editar</a>
@@ -361,6 +475,15 @@
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                                    </form>
+                                </div>
+
+                                <div class="inline-actions">
+                                    <a href="{{ route('categories.editar', $categoria->id_categoria) }}" class="btn btn-edit">Editar</a>
+                                    <form action="{{ route('categories.eliminar', $categoria->id_categoria) }}" method="POST" onsubmit="return confirm('Segur que vols eliminar aquesta categoria?');" style="margin: 0;">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-delete">Eliminar</button>
                                     </form>
                                 </div>
                             </div>
@@ -385,6 +508,7 @@
 </div>
 
 <script>
+    // Fem un script per a controlar el menú de 3 punts en mòbil.
     function toggleCategoriaMenu(event, menuId) {
         event.stopPropagation();
         const menu = document.getElementById(menuId);

@@ -15,7 +15,7 @@ Route::get('/', function () {
 });
 
 
-// Google Auth
+// Iniciar amb Google
 Route::get('/auth/google/redirect', function () {
     return Socialite::driver('google')->redirect();
 })->name('google.redirect');
@@ -48,13 +48,10 @@ Route::delete('/categoria/{id_categoria}', [CategoriaController::class, 'elimina
 Route::get('/categoria/{id_categoria}/editar', [CategoriaController::class, 'editar'])->name('categoria.editar');
 Route::put('/categoria/{id_categoria}', [CategoriaController::class, 'actualitzar'])->name('categoria.actualitzar');
 
-// Productes fora de llistes (no recomanat, però mantinc per compatibilitat)
-Route::get('/producte/create', [ProducteController::class, 'create'])->name('producte.create');
-Route::post('/producte/{id_llista_compra}', [ProducteController::class, 'store'])->name('producte.store');
-Route::delete('/producte/{id}', [ProducteController::class, 'destroy'])->name('producte.destroy');
+
 
 Route::middleware(['auth'])->group(function () {
-    // Llistes
+    
     Route::get('/llistes', [LlistaCompraController::class, 'index'])->name('llistes.index');
     Route::get('/llistes/create', [LlistaCompraController::class, 'create'])->name('llistes.create');
     Route::post('/llistes', [LlistaCompraController::class, 'store'])->name('llistes.store');
@@ -63,7 +60,7 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/llistes/{id}', [LlistaCompraController::class, 'eliminar'])->name('llistes.eliminar');
     Route::get('/llistes/{id}/editarNom', [LlistaCompraController::class, 'editarNom'])->name('llistes.editarNom');
 
-    // Etiquetes (amb suport per llistes opcionals)
+    // Etiquetes 
     Route::get('/llistes/{id_llista}/etiquetas', [EtiquetaController::class, 'index'])->name('llistes.etiquetas.index');
     Route::get('/etiquetas', [EtiquetaController::class, 'index'])->name('etiquetas.index');
     Route::get('/etiquetas/create', [EtiquetaController::class, 'create'])->name('etiquetas.create');
@@ -103,9 +100,9 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/etiquetas/{id_etiqueta}', [EtiquetaController::class, 'destroy'])->name('etiquetas.destroy');
 
 Route::middleware(['auth'])->group(function () {
-    // ... (les rutes existents)
+
     
-    // Rutes per gestionar compartició
+    // Rutes per gestionar les llistes compartides
     Route::get('/llistes/{id}/compartir', [LlistaCompraController::class, 'mostrarCompartir'])
         ->name('llistes.compartir.mostrar');
     Route::post('/llistes/{id}/compartir', [LlistaCompraController::class, 'compartir'])
@@ -124,12 +121,12 @@ Route::middleware(['auth'])->group(function () {
 
 
 
-// Dashboard
+
 Route::get('/dashboard', function () {
     return redirect()->intended('/llistes');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-// Perfil
+
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

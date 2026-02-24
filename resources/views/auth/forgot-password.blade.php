@@ -1,24 +1,20 @@
 <x-guest-layout>
     <style>
-        /* Títols */
         h1, h2, h3, h4, h5 {
             color: var(--text-color) !important;
             text-shadow: none;
         }
 
-        /* Text general */
         body, p, label, span, div {
             color: var(--text-color) !important;
         }
 
-        /* Labels específics */
         label, .block.font-medium.text-sm {
             color: var(--text-color) !important;
             font-weight: 500;
             margin-bottom: 8px;
         }
 
-        /* Inputs - estils més específics */
         input[type="email"],
         input[type="password"],
         input[type="text"],
@@ -33,13 +29,11 @@
             box-sizing: border-box;
         }
 
-        /* Placeholder */
         input::placeholder,
         textarea::placeholder {
             color: rgba(2,2,2,0.45) !important;
         }
 
-        /* Focus */
         input:focus, textarea:focus, select:focus {
             background: var(--select-bg) !important;
             border-color: var(--btn-bg-primary) !important;
@@ -48,13 +42,11 @@
             outline: none !important;
         }
 
-        /* Checkbox */
         input[type="checkbox"] {
             background: var(--select-bg) !important;
             border-color: var(--muted-border) !important;
         }
 
-        /* Text dels spans */
         .text-sm, .text-muted {
             color: var(--text-color) !important;
         }

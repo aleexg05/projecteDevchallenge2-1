@@ -19,8 +19,8 @@ class Producte extends Model
         'nom_producte',
         'id_categoria',
         'id_llista_compra',
-        'etiqueta_producte', // o id_etiqueta si uses FK
-        'comprat',           // 👈 camp comprat
+        'etiqueta_producte', 
+        'comprat',           
     ];
 
     protected $casts = [

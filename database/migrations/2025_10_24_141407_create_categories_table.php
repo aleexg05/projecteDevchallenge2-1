@@ -8,7 +8,7 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::create('categories', function (Blueprint $table) {
-            $table->id('id_categoria'); // Cambiado: usa id() para autoincremento
+            $table->id('id_categoria'); 
             $table->string('nom_categoria', 20);
             $table->unsignedBigInteger('id_llista_compra');
             $table->foreign('id_llista_compra')

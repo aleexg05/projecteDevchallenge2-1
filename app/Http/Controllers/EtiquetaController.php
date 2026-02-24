@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Auth;
 
 class EtiquetaController extends Controller
 {
-    // Mètode helper per verificar si l'usuari pot editar la llista
+    // Mètode per verificar si l'usuari pot editar la llista
     private function potEditar($llista)
     {
         $usuari = Auth::user();
@@ -19,7 +19,7 @@ class EtiquetaController extends Controller
             return true;
         }
         
-        // Comprovar si és un usuari compartit amb rol d'administrador
+        // Comprovem si és un usuari compartit amb rol d'administrador
         $compartit = $llista->usuarisCompartits()->where('user_id', $usuari->id)->first();
         
         return $compartit && $compartit->pivot->rol === 'administrador';
@@ -37,8 +37,7 @@ class EtiquetaController extends Controller
             $propietariLlista = $llista->creador;
         }
 
-        // Si hi ha llista, mostrem les etiquetes del propietari de la llista + globals
-        // Si no hi ha llista, mostrem les globals + les pròpies
+        
         if ($llista) {
             // Mostrar etiquetes globals, les personals del propietari de la llista (no vinculades a cap llista)
             // i les específiques d'aquesta llista
@@ -52,7 +51,7 @@ class EtiquetaController extends Controller
                 })
                 ->get();
         } else {
-            // Mostrar només etiquetes globals i les pròpies personals (no les que són específiques de llistes compartides)
+            // Mostrar només etiquetes globals i les pròpies personals 
             $etiquetas = Etiqueta::whereNull('user_id')
                 ->orWhere(function($q) {
                     $q->where('user_id', auth()->id())
@@ -84,11 +83,8 @@ class EtiquetaController extends Controller
             }
         }
 
-        // Verificar duplicitats per propietari de la llista (si aplica) o per usuari autenticat
-        // Regles de deduplicació:
-        // - En context de llista: evitar duplicats entre globals, del propietari i les específiques d'aquesta llista
-        // - Fora de llista: evitar duplicats entre globals i les pròpies de l'usuari
-        if ($llista) {
+        // Aqui verifiquem si ja existeix una etiqueta amb el mateix nom segons el context
+                if ($llista) {
             $etiquetaExistent = Etiqueta::where('etiqueta_producte', $request->etiqueta_producte)
                 ->where(function ($query) use ($llista) {
                     $query->whereNull('user_id')
@@ -138,7 +134,7 @@ class EtiquetaController extends Controller
         $returnTo = $request->input('return_to');
         $id_llista = $request->input('id_llista');
 
-        // If created from inside a list, stay in the "gestionar etiquetes" view for that list
+  
         if ($id_llista) {
             return redirect()->route('llistes.etiquetas.index', $id_llista);
         }
@@ -153,7 +149,7 @@ class EtiquetaController extends Controller
         if ($id_llista) {
             $llista = LlistaCompra::findOrFail($id_llista);
             
-            // Verificar permisos
+            // Verifiquem si te permisos
             if (!$this->potEditar($llista)) {
                 abort(403, 'No tens permisos per eliminar etiquetes en aquesta llista');
             }
@@ -165,7 +161,7 @@ class EtiquetaController extends Controller
                                 })
                                 ->findOrFail($id_etiqueta);
         } else {
-            // Fora de llista, permetre gestionar també les globals
+            // Fora de la llista, permetre gestionar també les globals
             $etiqueta = Etiqueta::where(function($q){
                 $q->where('user_id', auth()->id())
                   ->orWhereNull('user_id');
@@ -203,7 +199,7 @@ class EtiquetaController extends Controller
         if ($id_llista) {
             $llista = LlistaCompra::findOrFail($id_llista);
             
-            // Verificar permisos
+            // Verifiquem si te permisos
             if (!$this->potEditar($llista)) {
                 abort(403, 'No tens permisos per crear etiquetes en aquesta llista');
             }
@@ -246,7 +242,6 @@ class EtiquetaController extends Controller
         ]);
 
         $id_llista = $request->input('id_llista');
-        // Garantir que $llista està definit per evitar errors quan no s'envia id_llista
         $llista = null;
         if ($id_llista) {
             $llista = LlistaCompra::findOrFail($id_llista);
@@ -265,7 +260,7 @@ class EtiquetaController extends Controller
             })->findOrFail($id_etiqueta);
         }
 
-        // Validar duplicats similar a store
+        // Validem si aquella etiqueta existeix
         $etiquetaExistent = Etiqueta::where('etiqueta_producte', $request->etiqueta_producte)
             ->where(function ($query) use ($llista) {
                 if ($llista) {
@@ -290,7 +285,6 @@ class EtiquetaController extends Controller
         $returnTo = $request->input('return_to');
         $id_llista = $request->input('id_llista');
 
-        // Prefer staying in the list-scoped etiquetas management view when editing from a list
         if ($id_llista) {
             return redirect()->route('llistes.etiquetas.index', $id_llista);
         }

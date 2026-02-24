@@ -8,7 +8,7 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::create('sessions', function (Blueprint $table) {
-            $table->string('id'); // UUID com a clau primària
+            $table->string('id'); 
             $table->primary('id');
 
             $table->unsignedBigInteger('user_id')->nullable();
@@ -17,9 +17,9 @@ return new class extends Migration {
             $table->text('payload');
             $table->integer('last_activity');
 
-            // ✅ Clau forana corregida
+        
             $table->foreign('user_id')
-                  ->references('id') // abans deies 'user_id', però la taula 'users' té 'id'
+                  ->references('id') // 
                   ->on('users')
                   ->onDelete('cascade');
         });

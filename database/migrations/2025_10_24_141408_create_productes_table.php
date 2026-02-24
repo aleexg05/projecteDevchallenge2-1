@@ -14,8 +14,8 @@ return new class extends Migration {
             $table->string('nom_producte', 50);
             $table->unsignedBigInteger('id_categoria');
             $table->unsignedBigInteger('id_llista_compra');
-            $table->string('etiqueta_producte', 50)->nullable(); // o id_etiqueta si uses FK
-            $table->boolean('comprat')->default(false); // 👈 camp comprat
+            $table->string('etiqueta_producte', 50)->nullable(); 
+            $table->boolean('comprat')->default(false); // 
 
             $table->timestamps();
 
